@@ -56,7 +56,7 @@ jobs:
                       name = re.sub(r"_\d+_[0-9A-F-]{36}", "", shot["suggestedHumanReadableName"])
                       shutil.move(f"{raw}/{shot['exportedFileName']}", f"out/shots/{name}")
           PY
-          rm -rf out/raw
+          rm -rf out/raw out/shots/*.mp4 # Recordings of failures are too big for GitHub
           for shot in out/shots/*.png; do [ -f "$shot" ] && sips -s format jpeg -Z 1920 "$shot" --out "${shot%.png}.jpg" >/dev/null && rm "$shot"; done
           cd out
           git init -q -b "checks-${{ inputs.runner }}"

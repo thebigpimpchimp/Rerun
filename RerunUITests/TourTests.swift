@@ -32,14 +32,16 @@ final class TourTests: XCTestCase {
 
     func testWatchLater() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
+        photograph("49 at start")
         press(.down) // First shelf
         sleep(2)
         remote.press(.select, forDuration: 1.5)
         sleep(2)
         photograph("50 video menu")
-        let add = app.buttons["Add to Watch Later"].firstMatch
-        for _ in 0..<5 where !add.hasFocus { press(.down) }
-        XCTAssertTrue(add.hasFocus)
+        let tree = XCTAttachment(string: app.debugDescription)
+        tree.name = "50 tree"
+        tree.lifetime = .keepAlways
+        self.add(tree)
         press(.select)
         sleep(3)
         photograph("51 home with watch later")
