@@ -77,7 +77,7 @@ struct PlayerView: UIViewControllerRepresentable {
             open(settings.source.automatic, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
             #if DEBUG
             if PlayerView.probe.contains("c") { controller.player = player }
-            reportState()
+            StateLog.follow(player)
             #endif
 
             timeObserver = player.addPeriodicTimeObserver(
@@ -102,20 +102,6 @@ struct PlayerView: UIViewControllerRepresentable {
             }
             player.replaceCurrentItem(with: nil)
         }
-
-        #if DEBUG
-        /// Lets the walkthrough see whether the video is really moving.
-        private func reportState() {
-            guard let path = ProcessInfo.processInfo.environment["RERUN_STATE_FILE"] else { return }
-            Task { [weak self] in
-                while let self, !Task.isCancelled {
-                    let state = "\(player.currentTime().seconds) status \(player.currentItem?.status.rawValue ?? -1) control \(player.timeControlStatus.rawValue)"
-                    try? state.write(toFile: path, atomically: true, encoding: .utf8)
-                    try? await Task.sleep(for: .milliseconds(500))
-                }
-            }
-        }
-        #endif
 
         // MARK: Playing
 

@@ -8,13 +8,16 @@ on:
       only:
         description: Test to run, such as RerunTests or RerunUITests/TourTests
         default: ""
+      runner:
+        description: Machine to run it on
+        default: macos-26-intel
 
 permissions:
   contents: write
 
 jobs:
   check:
-    runs-on: macos-26-intel
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -56,7 +59,7 @@ jobs:
           rm -rf out/raw
           for shot in out/shots/*.png; do [ -f "$shot" ] && sips -s format jpeg -Z 1920 "$shot" --out "${shot%.png}.jpg" >/dev/null && rm "$shot"; done
           cd out
-          git init -q -b checks
+          git init -q -b "checks-${{ inputs.runner }}"
           git add -A
           git -c user.name=checks -c user.email=checks@users.noreply.github.com commit -qm "Results for $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" checks
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "checks-${{ inputs.runner }}"

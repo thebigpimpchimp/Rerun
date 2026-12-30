@@ -21,20 +21,20 @@ final class TourTests: XCTestCase {
 
     func testProbeFirstPlay() {
         let file = "/tmp/rerun-state"
-        for round in 1...2 {
-            for probe in ["none", "p", "d", "a", "c", "pd"] {
-                try? FileManager.default.removeItem(atPath: file)
-                let app = XCUIApplication()
-                app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_MUTED": "1", "RERUN_PROBE": probe, "RERUN_STATE_FILE": file]
-                app.launch()
+        for kind in ["apple", "twitch", "app"] {
+            try? FileManager.default.removeItem(atPath: file)
+            let app = XCUIApplication()
+            app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_MUTED": "1", "RERUN_STATE_FILE": file]
+            if kind != "app" { app.launchEnvironment["RERUN_BARE"] = kind }
+            app.launch()
+            if kind == "app" {
                 sleep(10)
                 press(.select)
-                sleep(14)
-                let state = (try? String(contentsOfFile: file, encoding: .utf8)) ?? "no state"
-                print("VIDEO first play, round \(round), probe \(probe): \(state)")
-                if round == 1 { photograph("probe \(probe)") }
-                app.terminate()
             }
+            sleep(80)
+            print("VIDEO first play, \(kind): \((try? String(contentsOfFile: file, encoding: .utf8)) ?? "no state")")
+            photograph("first play \(kind)")
+            app.terminate()
         }
     }
 
