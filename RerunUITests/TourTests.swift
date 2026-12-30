@@ -33,11 +33,12 @@ final class TourTests: XCTestCase {
     func testWatchLater() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("49 at start")
-        press(.down, times: 2) // Past Live Now to the videos
+        press(.down, times: 2) // From the menu to Continue Watching
         sleep(2)
         remote.press(.select, forDuration: 1.5)
         sleep(2)
         photograph("50 video menu")
+        press(.down) // Add to Watch Later
         press(.select)
         sleep(3)
         photograph("51 home with watch later")
@@ -52,12 +53,13 @@ final class TourTests: XCTestCase {
     /// Eight quick presses should travel much further than eight tens.
     func testQuickSkipping() {
         let app = launchDemo("gamesdonequick")
-        press(.select) // Play
+        press(.select, times: 2) // From the menu to the page, then Play
         sleep(20)
         photograph("60 before quick skips")
+        let start = Date()
         for _ in 0..<8 {
             remote.press(.right)
-            usleep(250_000)
+            print("VIDEO pressed right at \(Date().timeIntervalSince(start))s")
         }
         sleep(1)
         photograph("61 after quick skips")
@@ -144,7 +146,7 @@ final class TourTests: XCTestCase {
 
     func testChannelPage() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
-        press(.right) // All Videos
+        press(.down) // All Videos
         press(.select)
         sleep(8)
         photograph("30 channel")
@@ -160,6 +162,7 @@ final class TourTests: XCTestCase {
         sleep(3)
         photograph("33 menu")
         press(.right, times: 2) // Search
+        press(.down) // Into the keyboard
         sleep(3)
         app.typeText("speed")
         sleep(6)
