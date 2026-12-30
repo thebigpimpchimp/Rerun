@@ -1,0 +1,60 @@
+
+Touch /Users/runner/work/Rerun/Rerun/build/derived/Build/Products/Debug-appletvsimulator/RerunUITests-Runner.app/PlugIns/RerunUITests.xctest (in target 'RerunUITests' from project 'Rerun')
+    cd /Users/runner/work/Rerun/Rerun
+    /usr/bin/touch -c /Users/runner/work/Rerun/Rerun/build/derived/Build/Products/Debug-appletvsimulator/RerunUITests-Runner.app/PlugIns/RerunUITests.xctest
+
+2026-12-30 18:01:14.081586+0000 RerunUITests-Runner[3081:13344] [Default] Running tests...
+Test Suite 'Selected tests' started at 2026-12-30 18:01:15.351.
+Test Suite 'RerunUITests.xctest' started at 2026-12-30 18:01:15.352.
+Test Suite 'TourTests' started at 2026-12-30 18:01:15.352.
+Test Case '-[RerunUITests.TourTests testProbeArrow]' started.
+    t =     0.00s Start Test at 2026-12-30 18:01:15.353
+    t =     0.58s Set Up
+    t =     0.60s Open com.example.Rerun
+    t =     0.60s     Launch com.example.Rerun
+    t =     3.53s         Setting up automation session
+2026-12-30 18:01:19.826799+0000 RerunUITests-Runner[3081:13460] [Common] Snapshot request 0x600000c4be70 complete with error: <NSError: 0x600000c4adc0; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+    NSLocalizedDescription = an error occurred during a scene snapshotting operation;
+}
+2026-12-30 18:01:19.851917+0000 RerunUITests-Runner[3081:13460] [Common] Snapshot request 0x600000c491a0 complete with error: <NSError: 0x600000c48ea0; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+    NSLocalizedDescription = an error occurred during a scene snapshotting operation;
+}
+    t =     5.39s         Wait for com.example.Rerun to idle
+    t =    20.14s Added attachment named 'arrow 1 home'
+    t =    20.17s Pressing Right button
+    t =    23.90s Added attachment named 'arrow 2 focus moved'
+DUMP window UIWindow (0.0, 0.0, 1920.0, 1080.0)
+DUMP 5 ColorShapeLayer owner - (37.0, 66.5, 8.5, 27.5) opacity 0.0 contents false
+DUMP 5 CALayer owner - (50.0, 50.0, 160.5, 60.0) opacity 1.0 contents false
+DUMP 6 SDFLayer owner - (50.0, 50.0, 160.5, 60.0) opacity 1.0 contents false
+DUMP 7 CALayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 CABackdropLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 9 CASDFLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 11 CASDFElementLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 SDFPortalLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 CASDFLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 5 CGDrawingLayer owner - (61.5, 65.0, 36.0, 31.0) opacity 1.0 contents true
+    t =    23.91s Pressing Menu button
+    t =    27.47s Added attachment named 'arrow 3 sidebar open'
+    t =    27.47s Pressing Right button
+    t =    31.06s Added attachment named 'arrow 4 sidebar closed again'
+    t =    31.07s Pressing Menu button
+    t =    31.99s Pressing Down button
+    t =    32.91s Pressing Select button
+    t =    37.41s Added attachment named 'arrow 5 channels'
+    t =    37.42s Terminate com.example.Rerun:3115
+    t =    38.45s Tear Down
+Test Case '-[RerunUITests.TourTests testProbeArrow]' passed (38.780 seconds).
+Test Suite 'TourTests' passed at 2026-12-30 18:01:54.134.
+	 Executed 1 test, with 0 failures (0 unexpected) in 38.780 (38.782) seconds
+Test Suite 'RerunUITests.xctest' passed at 2026-12-30 18:01:54.134.
+	 Executed 1 test, with 0 failures (0 unexpected) in 38.780 (38.783) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 18:01:54.135.
+	 Executed 1 test, with 0 failures (0 unexpected) in 38.780 (38.784) seconds
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Rerun/Rerun/build/results.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

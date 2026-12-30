@@ -1,0 +1,15 @@
+2026-12-30 18:01:19.826799+0000 RerunUITests-Runner[3081:13460] [Common] Snapshot request 0x600000c4be70 complete with error: <NSError: 0x600000c4adc0; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+2026-12-30 18:01:19.851917+0000 RerunUITests-Runner[3081:13460] [Common] Snapshot request 0x600000c491a0 complete with error: <NSError: 0x600000c48ea0; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+DUMP window UIWindow (0.0, 0.0, 1920.0, 1080.0)
+DUMP 5 ColorShapeLayer owner - (37.0, 66.5, 8.5, 27.5) opacity 0.0 contents false
+DUMP 5 CALayer owner - (50.0, 50.0, 160.5, 60.0) opacity 1.0 contents false
+DUMP 6 SDFLayer owner - (50.0, 50.0, 160.5, 60.0) opacity 1.0 contents false
+DUMP 7 CALayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 CABackdropLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 9 CASDFLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 11 CASDFElementLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 SDFPortalLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 8 CASDFLayer owner - (50.0, 50.0, 160.49999999999997, 60.0) opacity 1.0 contents false
+DUMP 5 CGDrawingLayer owner - (61.5, 65.0, 36.0, 31.0) opacity 1.0 contents true
+Test Case '-[RerunUITests.TourTests testProbeArrow]' passed (38.780 seconds).
+** TEST SUCCEEDED **
