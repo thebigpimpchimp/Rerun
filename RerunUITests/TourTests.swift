@@ -30,6 +30,30 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
+    /// Every page has to be reachable from the menu, and the menu from every page.
+    func testMenuLeadsIntoEveryPage() {
+        let app = launchDemo("gamesdonequick,chess")
+        for (index, name) in ["Library", "Search", "Settings"].enumerated() {
+            press(.right)
+            sleep(4)
+            let tab = app.buttons[name].firstMatch
+            press(.down)
+            sleep(1)
+            photograph("7\(index) into \(name)")
+            XCTAssertFalse(tab.hasFocus, "Down should leave the menu for \(name)")
+            if name == "Search" {
+                app.typeText("speed")
+                sleep(6)
+                photograph("75 search results")
+            }
+            press(.menu)
+            sleep(1)
+            photograph("8\(index) back from \(name)")
+            XCTAssertTrue(tab.hasFocus, "Menu should go back up from \(name)")
+        }
+        app.terminate()
+    }
+
     func testWatchLater() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("49 at start")
@@ -162,8 +186,9 @@ final class TourTests: XCTestCase {
         sleep(3)
         photograph("33 menu")
         press(.right, times: 2) // Search
-        press(.down) // Into the keyboard
-        sleep(3)
+        sleep(3) // The keyboard takes a moment
+        press(.down)
+        sleep(1)
         app.typeText("speed")
         sleep(6)
         photograph("34 search")
