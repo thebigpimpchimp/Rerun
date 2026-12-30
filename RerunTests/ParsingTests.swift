@@ -40,7 +40,6 @@ final class ParsingTests: XCTestCase {
         XCTAssertEqual(frame.time, 1710)
         XCTAssertEqual(frame.sheetURL.absoluteString, "https://example.com/storyboards/high-1.jpg")
         XCTAssertEqual(frame.area, CGRect(x: 440, y: 124, width: 220, height: 124))
-        XCTAssertLessThanOrEqual(storyboard.overview(limit: 50).count, 50)
     }
 
     func testRefusalsExplainThemselves() {

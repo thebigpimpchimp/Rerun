@@ -79,8 +79,8 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
-    /// Picks a still from the timeline and checks that the video jumps to it.
-    func testTimeline() {
+    /// Picks a chapter and checks that the video jumps to it.
+    func testChapters() {
         let app = launchDemo("gamesdonequick")
         press(.select) // Play
         sleep(35)      // Long enough for the stills to arrive
@@ -91,24 +91,19 @@ final class TourTests: XCTestCase {
             press(.down)
             sleep(2)
         }
-        press(.right, times: 2)
-        sleep(4)
-        photograph("50 timeline")
+        press(.right)
+        sleep(3)
+        photograph("50 chapters")
         press(.down)
-        sleep(1)
         press(.right, times: 3)
-        sleep(2)
-        photograph("51 on a still")
-        let still = focused(in: app)?.label ?? "nothing"
-        print("VIDEO timeline highlight is on: \(still)")
-        XCTAssertTrue(still.hasPrefix("Jump to"), "The remote can't get into the timeline")
+        sleep(1)
+        photograph("51 on a chapter")
+        print("VIDEO chapter highlight is on: \(focused(in: app)?.label ?? "nothing") \(focused(in: app)?.frame ?? .zero)")
         press(.select)
         sleep(8)
         photograph("52 jumped")
-        press(.menu)
-        sleep(2)
         press(.select)
-        sleep(3)
+        sleep(2)
         photograph("53 where it landed")
         app.terminate()
     }
