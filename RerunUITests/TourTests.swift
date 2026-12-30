@@ -79,29 +79,39 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
-    func testTimeline() {
+    /// Picks a chapter and checks that the video jumps to it.
+    func testChapters() {
         let app = launchDemo("gamesdonequick")
         press(.select) // Play
-        sleep(35)      // Long enough for the chapters and stills to arrive
+        sleep(35)      // Long enough for the stills to arrive
         press(.select)
-        sleep(3)
-        press(.down)
-        sleep(3)
-        photograph("50 info")
-        press(.right)
-        sleep(3)
-        photograph("51 chapters")
-        press(.right)
+        sleep(4)
+        func step(_ button: XCUIRemote.Button, _ name: String) {
+            remote.press(button)
+            sleep(2)
+            let element = focused(in: app)
+            print("VIDEO \(name): '\(element?.label ?? "nothing")' x\(Int(element?.frame.minX ?? -1)) y\(Int(element?.frame.minY ?? -1)) w\(Int(element?.frame.width ?? -1))")
+        }
+        // The first press may only wake the controls. "Info" is the first tab, and 117 points wide.
+        for _ in 0..<4 where Int(focused(in: app)?.frame.width ?? 0) != 117 { step(.down, "down to the tabs") }
+        step(.right, "right to chapters")
+        photograph("50 chapters")
+        step(.down, "down into them")
+        photograph("51 went down")
+        step(.right, "right")
+        step(.right, "right again")
+        photograph("52 on a chapter")
+        step(.select, "select")
         sleep(6)
-        photograph("52 timeline")
-        press(.down)
-        press(.right, times: 3)
+        photograph("53 jumped")
+        remote.press(.select)
         sleep(2)
-        photograph("53 timeline moved")
-        press(.select)
-        sleep(5)
-        photograph("54 jumped")
+        photograph("54 where it landed")
         app.terminate()
+    }
+
+    private func focused(in app: XCUIApplication) -> XCUIElement? {
+        app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
     }
 
     func testChannelPage() {

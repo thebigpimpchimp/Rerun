@@ -116,13 +116,11 @@ extension TwitchAPI {
 
 /// Twitch's preview frames for a video: sheets of small stills, one every few seconds.
 struct Storyboard {
-    struct Frame: Identifiable {
+    struct Frame {
         let time: Double
         let sheetURL: URL
         /// Where the still sits on its sheet, in pixels.
         let area: CGRect
-
-        var id: Double { time }
     }
 
     let frames: [Frame]
@@ -161,12 +159,6 @@ struct Storyboard {
             )
         }
         return frames.isEmpty ? nil : Storyboard(frames: frames)
-    }
-
-    /// Thins the frames out to roughly this many, evenly spaced.
-    func overview(limit: Int) -> [Frame] {
-        let step = max(1, Int((Double(frames.count) / Double(limit)).rounded(.up)))
-        return stride(from: 0, to: frames.count, by: step).map { frames[$0] }
     }
 }
 

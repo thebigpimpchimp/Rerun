@@ -25,7 +25,7 @@ The player is Apple's own, so it works like the Apple TV app:
 | --- | --- |
 | Left or right | Back or forward 10 seconds |
 | Centre | Pause, then swipe to scrub |
-| Down | Info, Timeline (stills to jump through) and chapters |
+| Down | Info, and Chapters: a still for each game and every ten minutes or so, to jump to |
 | Up, then a transport bar button | Quality, speed, "Watch From the Start" on live streams |
 
 Hold the centre button on any video for Play From the Beginning, Mark as Watched and Go to Channel.

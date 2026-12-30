@@ -3,7 +3,7 @@ import Combine
 import SwiftUI
 
 /// Apple's own TV player, so the remote does what it does in every other app.
-/// Added here: resume, a quality menu, chapters, and a strip of stills to jump through.
+/// Added here: resume, a quality menu, and chapters with a still every few minutes.
 struct PlayerView: UIViewControllerRepresentable {
     let item: Playable
     let source: PlaybackSource
@@ -174,28 +174,10 @@ struct PlayerView: UIViewControllerRepresentable {
             await addSwitch()
             guard let video, let extras = try? await settings.api.extras(videoID: video.id), !Task.isCancelled else { return }
 
-            if let storyboard = extras.storyboard, let controller {
-                let panel = UIHostingController(rootView: TimelinePanel(
-                    frames: storyboard.overview(limit: 90),
-                    chapters: extras.chapters,
-                    currentTime: { [weak player] in player?.currentTime().seconds ?? 0 },
-                    onSelect: { [weak self] in
-                        self?.seek(to: $0)
-                        self?.player.play()
-                    }
-                ))
-                panel.title = "Timeline"
-                panel.view.backgroundColor = .clear
-                panel.preferredContentSize = CGSize(width: 0, height: 270)
-                controller.customInfoViewControllers = [panel]
-            }
-
-            if extras.chapters.count > 1 {
-                let markers = await Self.markers(for: extras, length: video.length)
-                if Task.isCancelled { return }
-                chapterMarkers = [AVNavigationMarkersGroup(title: nil, timedNavigationMarkers: markers)]
-                player.currentItem?.navigationMarkerGroups = chapterMarkers
-            }
+            let markers = await Self.markers(for: extras, length: video.length)
+            guard markers.count > 1, !Task.isCancelled else { return }
+            chapterMarkers = [AVNavigationMarkersGroup(title: nil, timedNavigationMarkers: markers)]
+            player.currentItem?.navigationMarkerGroups = chapterMarkers
         }
 
         private func addArtwork() async {
@@ -231,22 +213,33 @@ struct PlayerView: UIViewControllerRepresentable {
             }
         }
 
+        /// A marker wherever the game changes, and regular ones in between to jump through.
         private static func markers(for extras: VideoExtras, length: Double) async -> [AVTimedMetadataGroup] {
-            var markers: [AVTimedMetadataGroup] = []
-            for (index, chapter) in extras.chapters.enumerated() {
-                let end = index + 1 < extras.chapters.count ? extras.chapters[index + 1].start : max(length, chapter.start + 1)
-                var items = [metadata(.commonIdentifierTitle, chapter.title)]
-                // A minute in, the still shows the game rather than the changeover.
-                if let frame = extras.storyboard?.frames.first(where: { $0.time >= min(chapter.start + 60, end) }),
+            var marks = extras.chapters.count > 1 ? extras.chapters : []
+            // Every ten minutes, or further apart if that would make more than about 60.
+            let step = max(600, (length / 60 / 300).rounded(.up) * 300)
+            for time in stride(from: 0, to: length - step / 2, by: step)
+            where !marks.contains(where: { abs($0.start - time) < step / 2 }) {
+                marks.append(Chapter(title: time.asClock, start: time))
+            }
+            marks.sort { $0.start < $1.start }
+
+            var groups: [AVTimedMetadataGroup] = []
+            for (index, mark) in marks.enumerated() {
+                let end = index + 1 < marks.count ? marks[index + 1].start : max(length, mark.start + 1)
+                var items = [metadata(.commonIdentifierTitle, mark.title)]
+                // Just after the mark, so a game change shows the new game.
+                if let frame = extras.storyboard?.frames.first(where: { $0.time >= min(mark.start + 60, end) }),
                    let still = await ImageStore.still(frame)?.jpegData(compressionQuality: 0.8) {
                     items.append(artwork(still))
                 }
-                markers.append(AVTimedMetadataGroup(items: items, timeRange: CMTimeRange(
-                    start: CMTime(seconds: chapter.start, preferredTimescale: 600),
+                if Task.isCancelled { return [] }
+                groups.append(AVTimedMetadataGroup(items: items, timeRange: CMTimeRange(
+                    start: CMTime(seconds: mark.start, preferredTimescale: 600),
                     end: CMTime(seconds: end, preferredTimescale: 600)
                 )))
             }
-            return markers
+            return groups
         }
 
         // MARK: Descriptions for the Info panel
