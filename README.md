@@ -35,7 +35,7 @@ Hold the centre button on any video for Play From the Beginning, Mark as Watched
 - Video needs Twitch's private API, the one its website and TV apps use, because the public one doesn't offer playback. Twitch doesn't support other apps doing this and can change it without notice.
 - Channels decide how long to keep past broadcasts. The app shows everything the website does, including highlights and uploads, but not what Twitch has deleted.
 - A few broadcasts have copy protection and only play in the official app.
-- Ads show in channels you don't subscribe to, as they do on Twitch.
+- Ads: the app picks a copy of each stream that Twitch hasn't put ads in, and moves if a break starts. If every copy has one, it mutes and covers it. Turn this off in Account. Sponsor spots that streamers show themselves are part of the video.
 - There's no chat.
 
 ## If something breaks

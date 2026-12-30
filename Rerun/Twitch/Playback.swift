@@ -29,23 +29,31 @@ struct VideoExtras {
 
 extension TwitchAPI {
     func liveSource(login: String) async throws -> PlaybackSource {
-        struct Payload: Decodable { let streamPlaybackAccessToken: TokenNode? }
-        let payload: Payload = try await fetch(Queries.liveToken, ["login": login])
-        guard let token = payload.streamPlaybackAccessToken else { throw TwitchError.offline }
-        return try await source(at: "api/v2/channel/hls/\(login.lowercased()).m3u8", token: token, whenMissing: .offline)
+        try await AdBlocker.cleanSource(for: self) { try await $0.liveSource(login: login, copy: $1) }
     }
 
     func videoSource(id: String) async throws -> PlaybackSource {
-        struct Payload: Decodable { let videoPlaybackAccessToken: TokenNode? }
-        let payload: Payload = try await fetch(Queries.videoToken, ["id": id])
-        guard let token = payload.videoPlaybackAccessToken else { throw TwitchError.notAvailable }
-        return try await source(at: "vod/v2/\(id).m3u8", token: token, whenMissing: .notAvailable)
+        try await AdBlocker.cleanSource(for: self) { try await $0.videoSource(id: id, copy: $1) }
     }
 
-    private func source(at path: String, token: TokenNode, whenMissing: TwitchError) async throws -> PlaybackSource {
+    func liveSource(login: String, copy: StreamCopy) async throws -> PlaybackSource {
+        struct Payload: Decodable { let streamPlaybackAccessToken: TokenNode? }
+        let payload: Payload = try await fetch(Queries.liveToken, ["login": login, "platform": copy.platform, "player": copy.player])
+        guard let token = payload.streamPlaybackAccessToken else { throw TwitchError.offline }
+        return try await source(at: "api/v2/channel/hls/\(login.lowercased()).m3u8", token: token, copy: copy, whenMissing: .offline)
+    }
+
+    func videoSource(id: String, copy: StreamCopy) async throws -> PlaybackSource {
+        struct Payload: Decodable { let videoPlaybackAccessToken: TokenNode? }
+        let payload: Payload = try await fetch(Queries.videoToken, ["id": id, "platform": copy.platform, "player": copy.player])
+        guard let token = payload.videoPlaybackAccessToken else { throw TwitchError.notAvailable }
+        return try await source(at: "vod/v2/\(id).m3u8", token: token, copy: copy, whenMissing: .notAvailable)
+    }
+
+    private func source(at path: String, token: TokenNode, copy: StreamCopy, whenMissing: TwitchError) async throws -> PlaybackSource {
         var address = URLComponents(string: "https://usher.ttvnw.net/\(path)")!
         address.queryItems = [
-            URLQueryItem(name: "platform", value: "web"),
+            URLQueryItem(name: "platform", value: copy.platform),
             URLQueryItem(name: "p", value: String(Int.random(in: 0..<999_999))),
             URLQueryItem(name: "allow_source", value: "true"),
             URLQueryItem(name: "allow_audio_only", value: "true"),

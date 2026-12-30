@@ -40,8 +40,16 @@ struct PlayerView: UIViewControllerRepresentable {
         private var timeObserver: Any?
         private var extrasTask: Task<Void, Never>?
 
+        private var source: PlaybackSource
+        /// The name of the quality in use, or nil for automatic.
+        private var qualityName: String?
+        private var adTask: Task<Void, Never>?
+        private var adNotice: UILabel?
+
         init(settings: PlayerView) {
             self.settings = settings
+            source = settings.source
+            qualityName = settings.source.qualities.first { $0.url == settings.source.best }?.name
         }
 
         private var video: Video? {
@@ -55,7 +63,7 @@ struct PlayerView: UIViewControllerRepresentable {
             details = Self.details(of: settings.item)
             controller.player = player
             controller.transportBarCustomMenuItems = [qualityMenu]
-            open(settings.source.best, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
+            open(currentURL, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
 
             timeObserver = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 10, preferredTimescale: 1),
@@ -64,10 +72,19 @@ struct PlayerView: UIViewControllerRepresentable {
                 MainActor.assumeIsolated { self?.reportProgress() }
             }
             extrasTask = Task { [weak self] in await self?.addExtras() }
+            if case .live(let channel) = settings.item, AdBlocker.isOn {
+                adTask = Task { [weak self] in
+                    while !Task.isCancelled {
+                        await self?.dodgeAds(on: channel)
+                        try? await Task.sleep(for: .seconds(3))
+                    }
+                }
+            }
         }
 
         func stop() {
             extrasTask?.cancel()
+            adTask?.cancel()
             subscriptions.removeAll()
             if let timeObserver { player.removeTimeObserver(timeObserver) }
             timeObserver = nil
@@ -143,14 +160,52 @@ struct PlayerView: UIViewControllerRepresentable {
             settings.onProgress(progress.position, progress.length)
         }
 
+        // MARK: Ads
+
+        /// Twitch adds a break to the playlist a few seconds before it plays, which is time
+        /// to move to a copy without it. If every copy has the break, sit it out quietly.
+        private func dodgeAds(on channel: Channel) async {
+            guard let hasAds = try? await AdBlocker.hasAds(at: source.best), !Task.isCancelled else { return }
+            guard hasAds else { return hideAd(false) }
+            guard let other = try? await settings.api.liveSource(login: channel.login), !Task.isCancelled else { return hideAd(true) }
+            let isClean = (try? await AdBlocker.hasAds(at: other.best)) == false
+            guard !Task.isCancelled else { return }
+            if isClean {
+                source = other
+                open(currentURL, at: nil, playing: player.timeControlStatus != .paused)
+            }
+            hideAd(!isClean)
+        }
+
+        private func hideAd(_ isHidden: Bool) {
+            guard isHidden != (adNotice != nil) else { return }
+            player.isMuted = isHidden
+            adNotice?.removeFromSuperview()
+            adNotice = nil
+            guard isHidden, let overlay = controller?.contentOverlayView else { return }
+            let label = UILabel(frame: overlay.bounds)
+            label.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            label.backgroundColor = .black
+            label.textColor = .lightGray
+            label.textAlignment = .center
+            label.font = .preferredFont(forTextStyle: .headline)
+            label.text = "Ad break. Back in a moment."
+            overlay.addSubview(label)
+            adNotice = label
+        }
+
         // MARK: Quality
 
+        private var currentURL: URL {
+            guard let qualityName else { return source.automatic }
+            return source.qualities.first { $0.name == qualityName }?.url ?? source.best
+        }
+
         private var qualityMenu: UIMenu {
-            let best = settings.source.best
-            let choices = settings.source.qualities.map { quality in
-                UIAction(title: quality.name, state: quality.url == best ? .on : .off) { [weak self] _ in self?.choose(quality) }
+            let choices = source.qualities.map { quality in
+                UIAction(title: quality.name, state: quality.name == qualityName ? .on : .off) { [weak self] _ in self?.choose(quality) }
             }
-            let automatic = UIAction(title: "Automatic", state: best == settings.source.automatic ? .on : .off) { [weak self] _ in
+            let automatic = UIAction(title: "Automatic", state: qualityName == nil ? .on : .off) { [weak self] _ in
                 self?.choose(nil)
             }
             return UIMenu(
@@ -163,7 +218,8 @@ struct PlayerView: UIViewControllerRepresentable {
 
         private func choose(_ quality: Quality?) {
             let position = video == nil ? nil : player.currentTime().seconds
-            open(quality?.url ?? settings.source.automatic, at: position, playing: player.timeControlStatus != .paused)
+            qualityName = quality?.name
+            open(currentURL, at: position, playing: player.timeControlStatus != .paused)
         }
 
         // MARK: Extras

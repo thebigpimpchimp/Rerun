@@ -144,16 +144,16 @@ enum Queries {
         """
 
     static let liveToken = """
-        query LiveToken($login: String!) {
-          streamPlaybackAccessToken(channelName: $login, params: {platform: "web", playerType: "site"}) {
+        query LiveToken($login: String!, $platform: String!, $player: String!) {
+          streamPlaybackAccessToken(channelName: $login, params: {platform: $platform, playerType: $player}) {
             value signature
           }
         }
         """
 
     static let videoToken = """
-        query VideoToken($id: ID!) {
-          videoPlaybackAccessToken(id: $id, params: {platform: "web", playerType: "site"}) {
+        query VideoToken($id: ID!, $platform: String!, $player: String!) {
+          videoPlaybackAccessToken(id: $id, params: {platform: $platform, playerType: $player}) {
             value signature
           }
         }
