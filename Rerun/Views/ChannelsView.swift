@@ -31,7 +31,8 @@ struct ChannelsView: View {
                     empty
                 }
             }
-            .padding(.vertical, 40)
+            .padding(.top, 90) // Clears the sidebar's label in the corner.
+            .padding(.bottom, 40)
         }
         .scrollClipDisabled()
     }

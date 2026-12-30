@@ -48,6 +48,11 @@ final class VideoList {
         await load(login: login, api: api)
     }
 
+    /// Picks up from the page that failed.
+    func retry(login: String, api: TwitchAPI) async {
+        await load(login: login, api: api)
+    }
+
     private func load(login: String, api: TwitchAPI) async {
         let request = request
         isLoading = true
@@ -86,7 +91,8 @@ struct ChannelView: View {
                     .focusSection()
                 videos
             }
-            .padding(.vertical, 40)
+            .padding(.top, 90) // Clears the sidebar's label in the corner.
+            .padding(.bottom, 40)
         }
         .scrollClipDisabled()
         .background {
@@ -183,7 +189,7 @@ struct ChannelView: View {
                 .padding(.vertical, 60)
         } else if let problem = list.problem {
             Notice(title: "Couldn’t load these videos", message: problem, buttonTitle: "Try Again") {
-                Task { await list.start(request, login: channel.login, api: model.api) }
+                Task { await list.retry(login: channel.login, api: model.api) }
             }
         } else if list.videos.isEmpty {
             Notice(title: "Nothing here", message: emptyMessage)

@@ -28,7 +28,7 @@ final class TwitchTests: XCTestCase {
         for (name, query, variables) in queries {
             var request = URLRequest(url: URL(string: "https://gql.twitch.tv/gql")!)
             request.httpMethod = "POST"
-            request.setValue(TwitchAPI.ClientID.web, forHTTPHeaderField: "Client-ID")
+            request.setValue(TwitchAPI.clientID, forHTTPHeaderField: "Client-ID")
             request.httpBody = try JSONSerialization.data(withJSONObject: ["query": query, "variables": variables])
             let (data, _) = try await URLSession.shared.data(for: request)
             let reply = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -99,6 +99,25 @@ final class TwitchTests: XCTestCase {
         fixed.isMuted = true
         fixed.play()
         try await waitUntil("a hand-picked quality plays") { fixed.currentTime().seconds > 2 }
+    }
+
+    @MainActor
+    func testARecordingStillInProgressPlaysFromTheStart() async throws {
+        for channel in try await api.popular() {
+            let page = try await api.videos(login: channel.login, kinds: [.broadcast], sort: .newest, after: nil)
+            guard let video = page.videos.first(where: \.isRecording), video.length > 1200 else { continue }
+            let player = AVPlayer(url: try await api.videoSource(id: video.id).automatic)
+            player.isMuted = true
+            try await waitUntil("the recording is ready") { player.currentItem?.status == .readyToPlay }
+            // Zero would jump to live, which is why the player asks for one second in.
+            await player.seek(to: CMTime(seconds: 1, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .positiveInfinity)
+            player.play()
+            try await waitUntil("the recording plays") { player.timeControlStatus == .playing }
+            print("VIDEO recording of \(video.length.asLength) started at \(player.currentTime().seconds.asClock)")
+            XCTAssertLessThan(player.currentTime().seconds, 60)
+            return
+        }
+        throw XCTSkip("Nobody popular is recording right now")
     }
 
     @MainActor

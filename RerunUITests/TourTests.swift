@@ -19,53 +19,62 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
-    func testTour() {
-        let app = XCUIApplication()
-        app.launchEnvironment["RERUN_DEMO"] = "gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole"
-        app.launch()
-        sleep(20)
+    func testHome() {
+        let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("10 home")
-
         press(.down)
         sleep(2)
         photograph("11 shelves")
         press(.right, times: 2)
-        sleep(1)
-        photograph("12 shelf moved")
         press(.down)
         sleep(2)
-        photograph("13 second shelf")
+        photograph("12 second shelf")
+        app.terminate()
+    }
 
-        // Into a video, then use the player the way a person would.
-        press(.select)
-        sleep(25)
+    /// Uses the player the way a person would, on a video that's finished recording.
+    func testPlayer() {
+        let app = launchDemo("gamesdonequick")
+        press(.select) // Play
+        sleep(20)
         photograph("20 playing")
         press(.select)
         sleep(2)
         photograph("21 paused")
-        press(.right, times: 2)
-        sleep(4)
-        photograph("22 skipped")
-        press(.down)
+        press(.right, times: 3)
         sleep(3)
-        photograph("23 info")
+        photograph("22 skipped forward")
+        press(.up)
+        sleep(2)
+        photograph("23 buttons")
+        press(.down, times: 2)
+        sleep(4)
+        photograph("24 info")
+        press(.right)
+        sleep(5)
+        photograph("25 info next tab")
         press(.right)
         sleep(4)
-        photograph("24 info next tab")
-        press(.menu)
-        sleep(2)
-        press(.menu)
-        sleep(2)
-        press(.menu)
+        photograph("26 info last tab")
+        press(.menu, times: 3)
         sleep(4)
-        photograph("25 back home")
+        photograph("27 after leaving")
+        app.terminate()
+    }
+
+    func testPlayingARecordingInProgress() {
+        let app = launchDemo("esl_dota2")
+        press(.select)
+        sleep(20)
+        photograph("28 recording")
+        press(.select)
+        sleep(2)
+        photograph("29 recording paused")
+        app.terminate()
     }
 
     func testChannelPage() {
-        let app = XCUIApplication()
-        app.launchEnvironment["RERUN_DEMO"] = "gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole"
-        app.launch()
-        sleep(20)
+        let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         press(.right) // All Videos
         press(.select)
         sleep(8)
@@ -81,6 +90,20 @@ final class TourTests: XCTestCase {
         press(.menu)
         sleep(3)
         photograph("33 sidebar")
+        press(.down, times: 2) // Search
+        press(.select)
+        sleep(3)
+        app.typeText("speed")
+        sleep(6)
+        photograph("34 search")
+    }
+
+    private func launchDemo(_ channels: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["RERUN_DEMO"] = channels
+        app.launch()
+        sleep(15)
+        return app
     }
 
     private func press(_ button: XCUIRemote.Button, times: Int = 1) {

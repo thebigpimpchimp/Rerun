@@ -60,7 +60,7 @@ struct TwitchSignIn {
     private static func post<Payload: Decodable>(_ path: String, _ fields: [String: String]) async throws -> Payload {
         var form = URLComponents()
         form.queryItems = fields.map { URLQueryItem(name: $0.key, value: $0.value) }
-            + [URLQueryItem(name: "client_id", value: TwitchAPI.ClientID.tv)]
+            + [URLQueryItem(name: "client_id", value: TwitchAPI.clientID)]
 
         var request = URLRequest(url: URL(string: "https://id.twitch.tv/oauth2/\(path)")!)
         request.httpMethod = "POST"

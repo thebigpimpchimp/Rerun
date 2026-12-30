@@ -40,7 +40,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 52) {
                 Group {
-                    if let featured { Hero(item: featured) } else { Color.clear }
+                    if let featured { Hero(item: featured, isCovered: isBelowFold) } else { Color.clear }
                 }
                 .containerRelativeFrame(.vertical, alignment: .bottomLeading) { length, _ in length * 0.7 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { heroHeight = $0 }
@@ -87,11 +87,23 @@ struct HomeView: View {
 /// The big item at the top of Home.
 private struct Hero: View {
     let item: Playable
+    /// Hides the words once the page has scrolled past them. The buttons stay, to go back up to.
+    let isCovered: Bool
 
     @Environment(AppModel.self) private var model
     @Environment(\.openChannel) private var openChannel
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 32) {
+            words
+                .shadow(color: .black.opacity(0.35), radius: 12)
+                .opacity(isCovered ? 0 : 1)
+            buttons
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var words: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 18) {
                 Avatar(channel: item.channel, size: 56)
@@ -108,11 +120,7 @@ private struct Hero: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-            buttons
-                .padding(.top, 14)
         }
-        .shadow(color: .black.opacity(0.35), radius: 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var details: String {

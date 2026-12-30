@@ -122,6 +122,8 @@ struct PlayerView: UIViewControllerRepresentable {
         }
 
         private func seek(to position: Double) {
+            // In a recording that's still growing, AVPlayer takes zero to mean "live".
+            let position = video?.isRecording == true ? max(position, 1) : position
             player.seek(
                 to: CMTime(seconds: position, preferredTimescale: 600),
                 toleranceBefore: .zero,

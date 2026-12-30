@@ -24,12 +24,8 @@ enum TwitchError: LocalizedError, Equatable {
 /// uses the same one as the website and the TV apps. Without a token it sees what a
 /// signed-out visitor sees.
 struct TwitchAPI {
-    enum ClientID {
-        /// Twitch's own TV app. A code approved on a phone gives a token for this one.
-        static let tv = "ue6666qo983tsx6so1t0vnawi233wa"
-        /// The twitch.tv website, for browsing signed out.
-        static let web = "kimne78kx3ncx6brgo4mv6wki5h1ko"
-    }
+    /// Identifies Twitch's TV app, whose sign-in works with a code instead of a password.
+    static let clientID = "ue6666qo983tsx6so1t0vnawi233wa"
 
     var token: String?
 
@@ -63,7 +59,7 @@ struct TwitchAPI {
         var request = URLRequest(url: URL(string: "https://gql.twitch.tv/gql")!)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue(token == nil ? ClientID.web : ClientID.tv, forHTTPHeaderField: "Client-ID")
+        request.setValue(Self.clientID, forHTTPHeaderField: "Client-ID")
         if let token { request.setValue("OAuth \(token)", forHTTPHeaderField: "Authorization") }
         request.httpBody = try JSONSerialization.data(withJSONObject: [
             "query": query,
@@ -214,12 +210,11 @@ struct TwitchAPI {
             "sort": sort.rawValue,
             "after": cursor,
         ])
-        let page = payload.user?.videos
-        return VideoPage(
-            videos: page?.nodes.compactMap(\.video) ?? [],
-            nextCursor: page?.nextCursor,
-            total: page?.totalCount
-        )
+        // An empty page is the end of the library. A missing one means Twitch refused.
+        guard let page = payload.user?.videos else {
+            throw TwitchError.message("Twitch wouldn’t send these videos. Try again in a moment.")
+        }
+        return VideoPage(videos: page.nodes.compactMap(\.video), nextCursor: page.nextCursor, total: page.totalCount)
     }
 
     func search(_ text: String) async throws -> [Channel] {
