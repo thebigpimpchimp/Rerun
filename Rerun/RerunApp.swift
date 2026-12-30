@@ -6,8 +6,16 @@ struct RerunApp: App {
 
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            if let kind = ProcessInfo.processInfo.environment["RERUN_BARE"] {
+                BareProbe(kind: kind)
+            } else {
+                RootView().environment(model)
+            }
+            #else
             RootView()
                 .environment(model)
+            #endif
         }
     }
 }

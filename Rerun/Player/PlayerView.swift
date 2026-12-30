@@ -54,6 +54,10 @@ struct PlayerView: UIViewControllerRepresentable {
 
             details = Self.details(of: settings.item)
             controller.player = player
+            #if DEBUG
+            player.isMuted = ProcessInfo.processInfo.environment["RERUN_MUTED"] != nil
+            StateLog.follow(player)
+            #endif
             controller.transportBarCustomMenuItems = [qualityMenu]
             open(settings.source.automatic, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
 
