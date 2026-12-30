@@ -11,13 +11,16 @@ on:
       results:
         description: Branch to save the results to
         default: checks
+      runner:
+        description: Machine to run it on
+        default: macos-26
 
 permissions:
   contents: write
 
 jobs:
   check:
-    runs-on: macos-26  # Apple silicon. The simulator on Intel machines can't start Twitch video.
+    runs-on: ${{ inputs.runner }}  # Apple silicon by default. The simulator on Intel machines can't start Twitch video.
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
