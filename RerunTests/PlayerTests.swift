@@ -50,25 +50,4 @@ final class PlayerTests: XCTestCase {
             print("VIDEO \(label): at \(player.currentTime().seconds) rate \(player.rate) control \(player.timeControlStatus.rawValue) \(player.reasonForWaitingToPlay?.rawValue ?? "-") status \(item?.status.rawValue ?? -1) likely \(item?.isPlaybackLikelyToKeepUp ?? false) buffered \(item?.loadedTimeRanges.map { "\($0.timeRangeValue.start.seconds)+\($0.timeRangeValue.duration.seconds)" } ?? []) errors \(item?.errorLog()?.events.map { "\($0.errorStatusCode) \($0.errorComment ?? "")" } ?? [])")
         }
     }
-
-    func testProbeOrder() async throws {
-        PlayerView.isMuted = true
-        let page = try await api.videos(login: "gamesdonequick", kinds: [.broadcast, .highlight], sort: .newest, after: nil)
-        let videos = page.videos.filter { $0.length > 3600 && !$0.isRecording }
-        for round in 0..<5 {
-            for (playsAtOnce, waits) in [(false, false), (true, false), (false, true), (true, true)] {
-                PlayerView.probePlaysAtOnce = playsAtOnce
-                PlayerView.probeWaitsToDecorate = waits
-                ImageStore.forgetAll()
-                let player = try await appPlayer(videos[round % videos.count], startAt: nil)
-                try await Task.sleep(for: .seconds(9))
-                let item = player.currentItem
-                print("VIDEO round \(round) \(playsAtOnce ? "play at once" : "play when ready"), \(waits ? "decorate when ready" : "decorate at once"): \(player.currentTime().seconds > 3 ? "OK" : "STUCK") at \(player.currentTime().seconds) status \(item?.status.rawValue ?? -1) control \(player.timeControlStatus.rawValue)")
-                window?.isHidden = true
-                window?.rootViewController = nil
-                window = nil
-                try await Task.sleep(for: .seconds(1))
-            }
-        }
-    }
 }

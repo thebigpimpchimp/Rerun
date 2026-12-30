@@ -19,6 +19,25 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
+    func testProbeFirstPlay() {
+        let file = "/tmp/rerun-state"
+        for round in 1...2 {
+            for probe in ["none", "p", "d", "a", "c", "pd"] {
+                try? FileManager.default.removeItem(atPath: file)
+                let app = XCUIApplication()
+                app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_MUTED": "1", "RERUN_PROBE": probe, "RERUN_STATE_FILE": file]
+                app.launch()
+                sleep(10)
+                press(.select)
+                sleep(14)
+                let state = (try? String(contentsOfFile: file, encoding: .utf8)) ?? "no state"
+                print("VIDEO first play, round \(round), probe \(probe): \(state)")
+                if round == 1 { photograph("probe \(probe)") }
+                app.terminate()
+            }
+        }
+    }
+
     func testHome() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("10 home")
