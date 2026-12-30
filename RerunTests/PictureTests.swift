@@ -5,45 +5,14 @@ import XCTest
 /// Looks at the frames themselves, before anything draws them on screen.
 @MainActor
 final class PictureTests: XCTestCase {
-    func testProbeRenditions() async throws {
+    func testProbeSave() async throws {
         let api = TwitchAPI(token: nil)
-        var candidates: [(String, PlaybackSource)] = []
-        for login in ["gamesdonequick", "criticalrole", "monstercat", "esl_dota2", "nasa", "rtainjapan"] {
+        for login in ["gamesdonequick", "monstercat", "nasa", "esl_dota2"] {
             guard let page = try? await api.videos(login: login, kinds: [.broadcast, .highlight], sort: .newest, after: nil),
                   let video = page.videos.first(where: { !$0.isRecording && $0.length > 600 }),
                   let source = try? await api.videoSource(id: video.id) else { continue }
-            candidates.append(("vod-\(login)", source))
-        }
-        for channel in try await api.popular().prefix(3) {
-            if let source = try? await api.liveSource(login: channel.login) { candidates.append(("live-\(channel.login)", source)) }
-        }
-        for (name, source) in candidates {
-            let (master, _) = try await URLSession.shared.data(from: source.automatic)
-            for line in String(decoding: master, as: UTF8.self).split(separator: "\n") where line.hasPrefix("#EXT-X-STREAM-INF") {
-                print("VIDEO master \(name): \(line.prefix(230))")
-            }
             for quality in source.qualities where !quality.isAudioOnly {
-                try? await saveSegment(of: quality, as: "\(name)-\(quality.name)")
-                let item = AVPlayerItem(url: quality.url)
-                let output = AVPlayerItemVideoOutput(pixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
-                item.add(output)
-                let player = AVPlayer(playerItem: item)
-                player.isMuted = true
-                player.play()
-                var frames = 0
-                for _ in 0..<70 {
-                    try await Task.sleep(for: .milliseconds(100))
-                    let now = item.currentTime()
-                    if output.hasNewPixelBuffer(forItemTime: now), output.copyPixelBuffer(forItemTime: now, itemTimeForDisplay: nil) != nil { frames += 1 }
-                }
-                var tracks: [String] = []
-                for track in item.tracks {
-                    guard let asset = track.assetTrack else { continue }
-                    let formats = (try? await asset.load(.formatDescriptions)) ?? []
-                    tracks.append("\(asset.mediaType.rawValue):\(formats.map { Self.code(CMFormatDescriptionGetMediaSubType($0)) }.joined(separator: "/")) \(track.currentVideoFrameRate)fps")
-                }
-                print("VIDEO rendition \(name) \(quality.name): \(frames) frames, status \(item.status.rawValue), at \(String(format: "%.1f", item.currentTime().seconds)), \(tracks)")
-                player.pause()
+                try? await saveSegment(of: quality, as: "\(login)-\(quality.name)")
             }
         }
     }

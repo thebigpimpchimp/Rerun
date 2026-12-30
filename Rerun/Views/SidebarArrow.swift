@@ -46,11 +46,9 @@ enum SidebarArrow {
     }
 
     private static func hide(in layer: CALayer, window: CALayer) {
-        // The arrow is a thin shape that belongs to no view, just left of the label.
-        if layer is CAShapeLayer, layer.delegate == nil {
-            let frame = layer.convert(layer.bounds, to: window)
-            if corner.contains(frame), frame.width < 20, frame.height > 15 { layer.opacity = 0 }
-        }
+        // The arrow is a thin shape on its own, just left of the label.
+        let frame = layer.convert(layer.bounds, to: window)
+        if corner.contains(frame), frame.width > 0, frame.width < 20, frame.height > 15 { layer.opacity = 0 }
         for child in layer.sublayers ?? [] { hide(in: child, window: window) }
     }
 }
