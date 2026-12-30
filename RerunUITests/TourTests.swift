@@ -19,53 +19,6 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
-    func testProbeSkips() {
-        let file = "/tmp/rerun-state"
-        func state() -> String { (try? String(contentsOfFile: file, encoding: .utf8)) ?? "0" }
-        func position() -> Double { Double(state().split(separator: " ").first ?? "0") ?? 0 }
-        for exact in [false, true] {
-            try? FileManager.default.removeItem(atPath: file)
-            let app = XCUIApplication()
-            app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_STATE_FILE": file]
-            if exact { app.launchEnvironment["RERUN_EXACT"] = "1" }
-            app.launch()
-            sleep(12)
-            press(.select)
-            for _ in 0..<60 where position() < 4 { sleep(1) }
-            photograph("a exact \(exact) at start")
-            sleep(20)
-            photograph("b exact \(exact) later")
-            remote.press(.select)
-            sleep(2)
-            photograph("c exact \(exact) paused")
-            var log: [String] = []
-            for button in [XCUIRemote.Button.right, .right, .right, .right, .left, .left] {
-                let before = position()
-                remote.press(button)
-                sleep(4)
-                log.append(String(format: "%@ %.2f>%.2f (%+.2f)", button == .right ? "right" : "left", before, position(), position() - before))
-            }
-            remote.press(.select)
-            sleep(4)
-            let before = position()
-            remote.press(.right)
-            sleep(3)
-            log.append(String(format: "while playing, right then 3s: %+.2f", position() - before))
-            photograph("d exact \(exact) after skips")
-            print("VIDEO exact \(exact): \(log.joined(separator: "; "))")
-            print("VIDEO exact \(exact) seeks: \(state().prefix(1500))")
-            app.terminate()
-        }
-        let app = launchDemo("gamesdonequick")
-        press(.menu)
-        press(.down, times: 2)
-        press(.select)
-        sleep(3)
-        app.typeText("speed")
-        sleep(5)
-        photograph("e search")
-    }
-
     func testHome() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("10 home")
