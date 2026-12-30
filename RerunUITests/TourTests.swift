@@ -19,20 +19,29 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
-    func testSidebarHasNoArrow() {
+    func testMenu() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
-        photograph("40 sidebar at launch")
         press(.menu)
+        for name in ["40 menu home", "41 library", "42 search", "43 settings"] {
+            sleep(3)
+            photograph(name)
+            press(.right)
+        }
+        app.terminate()
+    }
+
+    /// Eight quick presses should travel much further than eight tens.
+    func testQuickSkipping() {
+        let app = launchDemo("gamesdonequick")
+        press(.select) // Play
+        sleep(20)
+        photograph("60 before quick skips")
+        for _ in 0..<8 {
+            remote.press(.right)
+            usleep(250_000)
+        }
         sleep(1)
-        photograph("41 sidebar open")
-        press(.right)
-        sleep(1)
-        photograph("42 sidebar closed")
-        press(.menu)
-        press(.down)
-        press(.select)
-        sleep(2)
-        photograph("43 another page")
+        photograph("61 after quick skips")
         app.terminate()
     }
 
@@ -130,9 +139,8 @@ final class TourTests: XCTestCase {
         sleep(3)
         press(.menu)
         sleep(3)
-        photograph("33 sidebar")
-        press(.down, times: 2) // Search
-        press(.select)
+        photograph("33 menu")
+        press(.right, times: 2) // Search
         sleep(3)
         app.typeText("speed")
         sleep(6)
@@ -144,6 +152,7 @@ final class TourTests: XCTestCase {
         app.launchEnvironment["RERUN_DEMO"] = channels
         app.launch()
         sleep(15)
+        press(.down) // From the menu to the page
         return app
     }
 

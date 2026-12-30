@@ -14,8 +14,7 @@ struct RerunApp: App {
 
 struct RootView: View {
     private enum Place: Hashable {
-        case home, channels, search, account
-        case channel(String)
+        case home, library, search, settings
     }
 
     @Environment(AppModel.self) private var model
@@ -26,33 +25,20 @@ struct RootView: View {
         @Bindable var model = model
 
         TabView(selection: $place) {
-            Tab("Home", systemImage: "play.house", value: Place.home) {
+            Tab("Home", systemImage: "house", value: Place.home) {
                 ChannelNavigation { HomeView() }
             }
-            Tab("Channels", systemImage: "person.2", value: Place.channels) {
-                ChannelNavigation { ChannelsView() }
+            Tab("Library", systemImage: "square.stack.fill", value: Place.library) {
+                ChannelNavigation { LibraryView() }
             }
-            Tab("Search", systemImage: "magnifyingglass", value: Place.search, role: .search) {
-                // Moves the search field out from under the sidebar's label in the corner.
-                ChannelNavigation(topInset: 70) { SearchView() }
+            Tab("Search", systemImage: "magnifyingglass", value: Place.search) {
+                ChannelNavigation { SearchView() }
             }
-            Tab("Account", systemImage: "person.crop.circle", value: Place.account) {
-                AccountView()
-            }
-            TabSection("Subscriptions") {
-                ForEach(model.library.subscriptions) { channel in
-                    Tab(
-                        channel.name,
-                        systemImage: channel.stream == nil ? "play.square.stack" : "dot.radiowaves.left.and.right",
-                        value: Place.channel(channel.login)
-                    ) {
-                        ChannelNavigation { ChannelView(channel: channel) }
-                    }
-                }
+            Tab("Settings", systemImage: "gearshape", value: Place.settings) {
+                SettingsView()
             }
         }
-        .tabViewStyle(.sidebarAdaptable)
-        .hidesSidebarArrow()
+        .tabViewStyle(.tabBarOnly)
         .fullScreenCover(item: $model.nowPlaying) { item in
             PlayerScreen(opening: item)
         }
@@ -68,12 +54,6 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await model.refreshIfStale() } }
         }
-        .onChange(of: model.library.subscriptions) { _, subscriptions in
-            // Don't leave the sidebar pointing at a channel that's no longer in it.
-            if case .channel(let login) = place, !subscriptions.contains(where: { $0.login == login }) {
-                place = .home
-            }
-        }
     }
 }
 
@@ -84,8 +64,6 @@ extension EnvironmentValues {
 
 /// A navigation stack whose pages are channels.
 struct ChannelNavigation<Root: View>: View {
-    /// Space above the first page only.
-    var topInset: CGFloat = 0
     @ViewBuilder let root: Root
     @State private var path: [Channel] = []
 
@@ -93,7 +71,6 @@ struct ChannelNavigation<Root: View>: View {
         NavigationStack(path: $path) {
             root.navigationDestination(for: Channel.self) { ChannelView(channel: $0) }
         }
-        .padding(.top, path.isEmpty ? topInset : 0)
         .environment(\.openChannel) { path.append($0) }
     }
 }

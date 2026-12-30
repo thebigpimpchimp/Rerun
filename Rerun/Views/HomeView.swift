@@ -64,6 +64,9 @@ struct HomeView: View {
         if !unfinished.isEmpty {
             Shelf(title: "Continue Watching", items: Array(unfinished.prefix(20))) { VideoCard(video: $0) }
         }
+        if !model.watchLater.videos.isEmpty {
+            Shelf(title: "Watch Later", items: model.watchLater.videos) { VideoCard(video: $0) }
+        }
         if !library.live.isEmpty {
             Shelf(title: "Live Now", items: library.live) { LiveCard(channel: $0) }
         }

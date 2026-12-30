@@ -48,6 +48,11 @@ struct VideoCard: View {
             Button("Play From the Beginning", systemImage: "arrow.counterclockwise") {
                 model.play(video, fromStart: true)
             }
+            if model.watchLater.contains(video) {
+                Button("Remove From Watch Later", systemImage: "bookmark.slash") { model.watchLater.remove(video) }
+            } else {
+                Button("Add to Watch Later", systemImage: "bookmark") { model.watchLater.add(video) }
+            }
             if showsChannel {
                 Button("Go to \(video.channel.name)", systemImage: "person.crop.circle") {
                     openChannel(video.channel)
@@ -56,7 +61,7 @@ struct VideoCard: View {
             if model.history.isFinished(video) {
                 Button("Mark as Unwatched", systemImage: "eye.slash") { model.history.forget(video) }
             } else {
-                Button("Mark as Watched", systemImage: "checkmark") { model.history.markFinished(video) }
+                Button("Mark as Watched", systemImage: "checkmark") { model.markWatched(video) }
             }
             if model.history.resumePosition(for: video) != nil {
                 Button("Remove From Continue Watching", systemImage: "xmark") { model.history.forget(video) }

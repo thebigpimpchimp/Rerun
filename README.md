@@ -23,19 +23,19 @@ The player is Apple's own, so it works like the Apple TV app:
 
 | Press | What happens |
 | --- | --- |
-| Left or right | Back or forward 10 seconds |
+| Left or right | Back or forward 10 seconds. Press quickly several times and each skip gets longer, up to 5 minutes |
 | Centre | Pause, then swipe to scrub |
 | Down | Info, and Chapters: a still for each game and every ten minutes or so, to jump to |
 | Up, then a transport bar button | Quality, speed, "Watch From the Start" on live streams |
 
-Hold the centre button on any video for Play From the Beginning, Mark as Watched and Go to Channel.
+Hold the centre button on any video for Add to Watch Later, Play From the Beginning, Mark as Watched and Go to Channel.
 
 ## What it can't do
 
 - Video needs Twitch's private API, the one its website and TV apps use, because the public one doesn't offer playback. Twitch doesn't support other apps doing this and can change it without notice.
 - Channels decide how long to keep past broadcasts. The app shows everything the website does, including highlights and uploads, but not what Twitch has deleted.
 - A few broadcasts have copy protection and only play in the official app.
-- Ads: the app picks a copy of each stream that Twitch hasn't put ads in, and moves if a break starts. If every copy has one, it mutes and covers it. Turn this off in Account. Sponsor spots that streamers show themselves are part of the video.
+- Ads: the app picks a copy of each stream that Twitch hasn't put ads in, and moves if a break starts. If every copy has one, it mutes and covers it. Turn this off in Settings. Sponsor spots that streamers show themselves are part of the video.
 - There's no chat.
 
 ## If something breaks

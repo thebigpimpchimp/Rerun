@@ -3,7 +3,7 @@ import Combine
 import SwiftUI
 
 /// Apple's own TV player, so the remote does what it does in every other app.
-/// Added here: resume, a quality menu, and chapters with a still every few minutes.
+/// Added here: resume, a quality menu, skips that speed up, and chapters with a still every few minutes.
 struct PlayerView: UIViewControllerRepresentable {
     let item: Playable
     let source: PlaybackSource
@@ -29,7 +29,7 @@ struct PlayerView: UIViewControllerRepresentable {
     }
 
     @MainActor
-    final class Coordinator {
+    final class Coordinator: NSObject, AVPlayerViewControllerDelegate {
         private let settings: PlayerView
         private let player = AVPlayer()
         private weak var controller: AVPlayerViewController?
@@ -45,11 +45,13 @@ struct PlayerView: UIViewControllerRepresentable {
         private var qualityName: String?
         private var adTask: Task<Void, Never>?
         private var adNotice: UILabel?
+        private var skips = SkipAccelerator()
 
         init(settings: PlayerView) {
             self.settings = settings
             source = settings.source
             qualityName = settings.source.qualities.first { $0.url == settings.source.best }?.name
+            super.init()
         }
 
         private var video: Video? {
@@ -62,6 +64,7 @@ struct PlayerView: UIViewControllerRepresentable {
 
             details = Self.details(of: settings.item)
             controller.player = player
+            controller.delegate = self
             controller.transportBarCustomMenuItems = [qualityMenu]
             open(currentURL, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
 
@@ -158,6 +161,24 @@ struct PlayerView: UIViewControllerRepresentable {
         private func reportProgress() {
             guard let progress else { return }
             settings.onProgress(progress.position, progress.length)
+        }
+
+        // MARK: Skipping
+
+        /// The player asks this before every skip and scrub.
+        func playerViewController(
+            _ playerViewController: AVPlayerViewController,
+            timeToSeekAfterUserNavigatedFrom oldTime: CMTime,
+            to targetTime: CMTime
+        ) -> CMTime {
+            guard let video, oldTime.isNumeric, targetTime.isNumeric,
+                  let target = skips.target(from: oldTime.seconds, to: targetTime.seconds, now: ProcessInfo.processInfo.systemUptime)
+            else { return targetTime }
+            // Stop just short of the end, so a long skip doesn't finish the video for you.
+            let length = progress?.length ?? video.length
+            let end = max(targetTime.seconds, length - 5)
+            // In a recording that's still growing, zero means "live".
+            return CMTime(seconds: min(max(target, video.isRecording ? 1 : 0), end), preferredTimescale: 600)
         }
 
         // MARK: Ads

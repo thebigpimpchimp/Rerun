@@ -10,7 +10,7 @@ enum TwitchError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .signedOut: "Twitch signed this Apple TV out. Sign in again from Account."
+        case .signedOut: "Twitch signed this Apple TV out. Sign in again from Settings."
         case .offline: "This channel isn’t live right now."
         case .subscribersOnly: "This one is for subscribers of the channel."
         case .protected: "Twitch has copy protection on this one, so it only plays in the official app."

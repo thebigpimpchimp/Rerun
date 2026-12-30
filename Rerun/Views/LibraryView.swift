@@ -10,7 +10,7 @@ struct ChannelGrid: View {
     }
 }
 
-struct ChannelsView: View {
+struct LibraryView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
@@ -21,6 +21,7 @@ struct ChannelsView: View {
 
         ScrollView {
             VStack(alignment: .leading, spacing: 64) {
+                watchLater
                 if !library.subscriptions.isEmpty {
                     section("Subscriptions", library.subscriptions)
                 }
@@ -31,10 +32,24 @@ struct ChannelsView: View {
                     empty
                 }
             }
-            .padding(.top, 90) // Clears the sidebar's label in the corner.
-            .padding(.bottom, 40)
+            .padding(.vertical, 40)
         }
         .scrollClipDisabled()
+    }
+
+    @ViewBuilder
+    private var watchLater: some View {
+        if model.watchLater.videos.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Watch Later")
+                    .font(.headline)
+                Text("Hold the centre button on any video and choose Add to Watch Later.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        } else {
+            Shelf(title: "Watch Later", items: model.watchLater.videos) { VideoCard(video: $0) }
+        }
     }
 
     private func section(_ title: String, _ channels: [Channel]) -> some View {

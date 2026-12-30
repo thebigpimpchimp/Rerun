@@ -91,8 +91,7 @@ struct ChannelView: View {
                     .focusSection()
                 videos
             }
-            .padding(.top, 90) // Clears the sidebar's label in the corner.
-            .padding(.bottom, 40)
+            .padding(.vertical, 40)
         }
         .scrollClipDisabled()
         .background {

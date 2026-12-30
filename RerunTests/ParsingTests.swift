@@ -58,6 +58,29 @@ final class ParsingTests: XCTestCase {
         XCTAssertFalse(AdBlocker.hasAds(in: "#EXTINF:10.000,\n0.ts"), "An ordinary VOD")
     }
 
+    func testQuickSkipsGetLongerUpToFiveMinutes() {
+        var skips = SkipAccelerator()
+        var position = 1000.0
+        var jumps: [Double] = []
+        for press in 0..<12 {
+            let target = skips.target(from: position, to: position + 10, now: Double(press) * 0.4)!
+            jumps.append(target - position)
+            position = target
+        }
+        XCTAssertEqual(jumps, [10, 10, 10, 30, 30, 60, 60, 120, 180, 300, 300, 300])
+        XCTAssertEqual(skips.target(from: position, to: position - 10, now: 4.9), position - 10, "Turning round starts again")
+        XCTAssertEqual(skips.target(from: position, to: position + 10, now: 20), position + 10, "So does a pause")
+        XCTAssertNil(skips.target(from: position, to: position + 900, now: 40), "Scrubbing and chapters are left alone")
+    }
+
+    func testQuickSkipsKeepUpWhenThePlayerLags() {
+        var skips = SkipAccelerator()
+        // The player still thinks it's at 100 for the second and third press.
+        XCTAssertEqual(skips.target(from: 100, to: 110, now: 0), 110)
+        XCTAssertEqual(skips.target(from: 100, to: 110, now: 0.3), 120)
+        XCTAssertEqual(skips.target(from: 100, to: 110, now: 0.6), 130)
+    }
+
     func testLengthsAndClocks() {
         XCTAssertEqual((13_327.0).asLength, "3h 42m")
         XCTAssertEqual((13_327.0).asClock, "3:42:07")

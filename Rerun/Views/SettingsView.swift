@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct AccountView: View {
+struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var isConfirmingSignOut = false
     @State private var isConfirmingForget = false

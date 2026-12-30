@@ -107,10 +107,11 @@ struct PlayerScreen: View {
     private func record(position: Double, length: Double) {
         guard case .video(let video, _) = item else { return }
         model.history.record(video, position: position, length: length)
+        if model.history.isFinished(video) { model.watchLater.remove(video) }
     }
 
     private func finish() {
-        if case .video(let video, _) = item { model.history.markFinished(video) }
+        if case .video(let video, _) = item { model.markWatched(video) }
         dismiss()
     }
 

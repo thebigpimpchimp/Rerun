@@ -42,6 +42,7 @@ final class AppModel {
     private(set) var account: Channel?
     let library = Library()
     let history = WatchHistory()
+    let watchLater = WatchLater()
 
     var nowPlaying: Playable?
     var isSigningIn = false
@@ -64,6 +65,12 @@ final class AppModel {
 
     func watchLive(_ channel: Channel) {
         nowPlaying = .live(channel)
+    }
+
+    /// Marks a video watched, which also takes it off Watch Later.
+    func markWatched(_ video: Video) {
+        history.markFinished(video)
+        watchLater.remove(video)
     }
 
     func refresh() async {
