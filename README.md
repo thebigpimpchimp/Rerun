@@ -6,7 +6,7 @@ Needs tvOS 18 or later. On tvOS 26 with an Apple TV 4K (2nd generation or later)
 
 ## Install
 
-1. Download `Rerun-unsigned.ipa` from this repository's Releases page. The repository is private, so you need to be signed in to GitHub.
+1. Download `Rerun-unsigned.ipa` from this repository's Releases page.
 2. Sign it with your own certificate and install it on the Apple TV with the tool you normally use.
 
 Every push to `main` that changes the app rebuilds it and replaces that download.
@@ -42,4 +42,4 @@ Hold the centre button on any video for Play From the Beginning, Mark as Watched
 
 Run the "Check against Twitch" workflow from the Actions tab. It runs the app in a simulator, tries every query, plays a video and a live stream, and saves the results with screenshots to the `checks` branch. Every query is in `Rerun/Twitch/Queries.swift`.
 
-It runs on demand because macOS minutes in a private repository count ten times over against GitHub's free allowance.
+GitHub runs this for free while the repository is public. In a private one, macOS minutes count ten times over against the monthly allowance.

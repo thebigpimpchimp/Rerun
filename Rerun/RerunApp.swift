@@ -52,6 +52,7 @@ struct RootView: View {
             }
         }
         .tabViewStyle(.sidebarAdaptable)
+        .hidesSidebarArrow()
         .fullScreenCover(item: $model.nowPlaying) { item in
             PlayerScreen(opening: item)
         }
