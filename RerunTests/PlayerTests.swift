@@ -12,7 +12,6 @@ final class PlayerTests: XCTestCase {
     override func tearDown() async throws {
         window?.isHidden = true
         window = nil
-        PlayerView.isMuted = false
     }
 
     private func show(_ controller: UIViewController) throws {
@@ -43,11 +42,17 @@ final class PlayerTests: XCTestCase {
         return try XCTUnwrap(find(host)?.player)
     }
 
-    private func watch(_ label: String, _ player: AVPlayer, seconds: Int = 24) async throws {
-        for _ in 0..<(seconds / 6) {
-            try await Task.sleep(for: .seconds(6))
-            let item = player.currentItem
-            print("VIDEO \(label): at \(player.currentTime().seconds) rate \(player.rate) control \(player.timeControlStatus.rawValue) \(player.reasonForWaitingToPlay?.rawValue ?? "-") status \(item?.status.rawValue ?? -1) likely \(item?.isPlaybackLikelyToKeepUp ?? false) buffered \(item?.loadedTimeRanges.map { "\($0.timeRangeValue.start.seconds)+\($0.timeRangeValue.duration.seconds)" } ?? []) errors \(item?.errorLog()?.events.map { "\($0.errorStatusCode) \($0.errorComment ?? "")" } ?? [])")
+    func testTheAppsPlayerResumesAndKeepsPlaying() async throws {
+        let player = try await appPlayer(finishedVideo(), startAt: 3600)
+        let start = Date.now
+        while player.currentTime().seconds < 3605 {
+            guard start.timeIntervalSinceNow > -60 else {
+                return XCTFail("Stuck at \(player.currentTime().seconds.asClock), \(player.currentItem?.error?.localizedDescription ?? "no error")")
+            }
+            try await Task.sleep(for: .milliseconds(500))
         }
+        XCTAssertEqual(player.currentTime().seconds, 3605, accuracy: 5, "It should resume where it was asked to")
+        XCTAssertEqual(player.timeControlStatus, .playing)
+        print("VIDEO the app's player resumed at 1:00:00 and reached \(player.currentTime().seconds.asClock)")
     }
 }

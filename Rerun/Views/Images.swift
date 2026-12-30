@@ -53,13 +53,6 @@ enum ImageStore {
         return cache
     }()
 
-    #if DEBUG
-    static func forgetAll() {
-        cache.removeAllObjects()
-        URLCache.shared.removeAllCachedResponses()
-    }
-    #endif
-
     static func image(at url: URL, maxPixels: Int) async -> UIImage? {
         let key = "\(maxPixels) \(url.absoluteString)" as NSString
         if let cached = cache.object(forKey: key) { return cached }

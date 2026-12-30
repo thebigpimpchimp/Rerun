@@ -14,12 +14,6 @@ struct PlayerView: UIViewControllerRepresentable {
     let onFailure: (String) -> Void
     let onSwitch: (Playable) -> Void
 
-    #if DEBUG
-    /// Test machines have no sound output, so the tests can ask for silence.
-    @MainActor static var isMuted = ProcessInfo.processInfo.environment["RERUN_MUTED"] != nil
-    @MainActor static let probe = ProcessInfo.processInfo.environment["RERUN_PROBE"] ?? ""
-    #endif
-
     func makeCoordinator() -> Coordinator { Coordinator(settings: self) }
 
     func makeUIViewController(context: Context) -> AVPlayerViewController {
@@ -56,29 +50,12 @@ struct PlayerView: UIViewControllerRepresentable {
 
         func start(in controller: AVPlayerViewController) {
             self.controller = controller
-            #if DEBUG
-            if !PlayerView.probe.contains("a") {
-                try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
-            }
-            #else
             try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
-            #endif
 
             details = Self.details(of: settings.item)
-            #if DEBUG
-            player.isMuted = PlayerView.isMuted
-            #endif
-            #if DEBUG
-            if !PlayerView.probe.contains("c") { controller.player = player }
-            #else
             controller.player = player
-            #endif
             controller.transportBarCustomMenuItems = [qualityMenu]
             open(settings.source.automatic, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
-            #if DEBUG
-            if PlayerView.probe.contains("c") { controller.player = player }
-            StateLog.follow(player)
-            #endif
 
             timeObserver = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 10, preferredTimescale: 1),
@@ -142,9 +119,6 @@ struct PlayerView: UIViewControllerRepresentable {
                 .store(in: &subscriptions)
 
             player.replaceCurrentItem(with: item)
-            #if DEBUG
-            if PlayerView.probe.contains("p"), playing { player.play() }
-            #endif
         }
 
         private func seek(to position: Double) {
@@ -193,14 +167,6 @@ struct PlayerView: UIViewControllerRepresentable {
 
         /// Chapters and stills arrive after playback starts, so they never hold it up.
         private func addExtras() async {
-            #if DEBUG
-            if PlayerView.probe.contains("d") {
-                while player.currentItem?.status != .readyToPlay {
-                    try? await Task.sleep(for: .milliseconds(200))
-                    if Task.isCancelled { return }
-                }
-            }
-            #endif
             await addArtwork()
             await addSwitch()
             guard let video, let extras = try? await settings.api.extras(videoID: video.id), !Task.isCancelled else { return }

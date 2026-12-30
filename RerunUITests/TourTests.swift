@@ -19,25 +19,6 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
-    func testProbeFirstPlay() {
-        let file = "/tmp/rerun-state"
-        for kind in ["apple", "twitch", "app"] {
-            try? FileManager.default.removeItem(atPath: file)
-            let app = XCUIApplication()
-            app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_MUTED": "1", "RERUN_STATE_FILE": file]
-            if kind != "app" { app.launchEnvironment["RERUN_BARE"] = kind }
-            app.launch()
-            if kind == "app" {
-                sleep(10)
-                press(.select)
-            }
-            sleep(80)
-            print("VIDEO first play, \(kind): \((try? String(contentsOfFile: file, encoding: .utf8)) ?? "no state")")
-            photograph("first play \(kind)")
-            app.terminate()
-        }
-    }
-
     func testHome() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("10 home")
