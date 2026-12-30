@@ -79,6 +79,31 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
+    func testTimeline() {
+        let app = launchDemo("gamesdonequick")
+        press(.select) // Play
+        sleep(35)      // Long enough for the chapters and stills to arrive
+        press(.select)
+        sleep(3)
+        press(.down)
+        sleep(3)
+        photograph("50 info")
+        press(.right)
+        sleep(3)
+        photograph("51 chapters")
+        press(.right)
+        sleep(6)
+        photograph("52 timeline")
+        press(.down)
+        press(.right, times: 3)
+        sleep(2)
+        photograph("53 timeline moved")
+        press(.select)
+        sleep(5)
+        photograph("54 jumped")
+        app.terminate()
+    }
+
     func testChannelPage() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         press(.right) // All Videos
