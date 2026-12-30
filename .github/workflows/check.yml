@@ -75,7 +75,7 @@ jobs:
           } else { print("no session, \(made)", terminator: " ") }
           print("samples \(samples) frames \(frames) statuses \(results)")
           SWIFT
-          swiftc -O /tmp/decode.swift -o /tmp/decode 2>&1 | grep error: ; sysctl -n machdep.cpu.brand_string kern.hv_vmm_present
+          swiftc -O /tmp/decode.swift -o /tmp/decode 2>&1 | grep error: || true; sysctl -n machdep.cpu.brand_string kern.hv_vmm_present
           for f in /tmp/rerun-seg-*.ts; do
             echo "== $(basename "$f")"
             ffmpeg -v error -y -i "$f" -map 0:v -c copy /tmp/one.mp4 2>&1 | head -3
