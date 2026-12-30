@@ -1,0 +1,60 @@
+Test Suite 'RerunUITests.xctest' started at 2026-12-30 22:50:57.406.
+Test Suite 'TourTests' started at 2026-12-30 22:50:57.406.
+Test Case '-[RerunUITests.TourTests testMenuLeadsIntoEveryPage]' started.
+    t =     0.00s Start Test at 2026-12-30 22:50:57.407
+    t =     0.51s Set Up
+    t =     0.51s Open com.example.Rerun
+    t =     0.51s     Launch com.example.Rerun
+    t =     3.65s         Setting up automation session
+2026-12-30 22:51:01.575304+0000 RerunUITests-Runner[3275:13842] [Common] Snapshot request 0x600000c26d00 complete with error: <NSError: 0x600000c48270; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+    NSLocalizedDescription = an error occurred during a scene snapshotting operation;
+}
+2026-12-30 22:51:01.601546+0000 RerunUITests-Runner[3275:13845] [Common] Snapshot request 0x600000c48120 complete with error: <NSError: 0x600000c2e400; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+    NSLocalizedDescription = an error occurred during a scene snapshotting operation;
+}
+    t =     5.12s         Wait for com.example.Rerun to idle
+    t =    21.94s Pressing Right button
+    t =    27.01s Pressing Down button
+    t =    29.59s Added attachment named '70 into Library'
+    t =    29.60s Find the "Library" Button
+    t =    29.68s Pressing Menu button
+    t =    32.14s Added attachment named '80 back from Library'
+    t =    32.14s Find the "square.stack.fill" Button
+    t =    32.18s Pressing Right button
+    t =    37.10s Pressing Down button
+    t =    39.61s Added attachment named '71 into Search'
+    t =    39.62s Find the "Search" Button
+    t =    39.66s Type 'speed' into Target Application 'com.example.Rerun'
+    t =    39.66s     Wait for com.example.Rerun to idle
+    t =    39.67s     Find the Target Application 'com.example.Rerun'
+    t =    39.72s     Check for interrupting elements affecting "Rerun" Application
+    t =    39.75s     Synthesize event
+    t =    39.75s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    40.07s     Wait for com.example.Rerun to idle
+    t =    46.74s Added attachment named '75 search results'
+    t =    46.75s Pressing Menu button
+    t =    49.35s Added attachment named '81 back from Search'
+    t =    49.36s Find the "magnifyingglass" Button
+    t =    49.41s Pressing Right button
+    t =    54.34s Pressing Down button
+    t =    56.81s Added attachment named '72 into Settings'
+    t =    56.82s Find the "Settings" Button
+    t =    56.88s Pressing Menu button
+    t =    59.37s Added attachment named '82 back from Settings'
+    t =    59.37s Find the "gearshape" Button
+    t =    59.43s Terminate com.example.Rerun:3315
+    t =    60.51s Tear Down
+Test Case '-[RerunUITests.TourTests testMenuLeadsIntoEveryPage]' passed (60.721 seconds).
+Test Suite 'TourTests' passed at 2026-12-30 22:51:58.129.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.721 (60.723) seconds
+Test Suite 'RerunUITests.xctest' passed at 2026-12-30 22:51:58.131.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.721 (60.725) seconds
+Test Suite 'Selected tests' passed at 2026-12-30 22:51:58.131.
+	 Executed 1 test, with 0 failures (0 unexpected) in 60.721 (60.726) seconds
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Rerun/Rerun/build/results.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

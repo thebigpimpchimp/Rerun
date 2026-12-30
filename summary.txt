@@ -1,0 +1,4 @@
+2026-12-30 22:51:01.575304+0000 RerunUITests-Runner[3275:13842] [Common] Snapshot request 0x600000c26d00 complete with error: <NSError: 0x600000c48270; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+2026-12-30 22:51:01.601546+0000 RerunUITests-Runner[3275:13845] [Common] Snapshot request 0x600000c48120 complete with error: <NSError: 0x600000c2e400; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+Test Case '-[RerunUITests.TourTests testMenuLeadsIntoEveryPage]' passed (60.721 seconds).
+** TEST SUCCEEDED **
