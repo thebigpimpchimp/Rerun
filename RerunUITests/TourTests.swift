@@ -80,41 +80,40 @@ final class TourTests: XCTestCase {
     }
 
     func testProbeFocus() {
-        let app = launchDemo("gamesdonequick")
-        func focused() -> String {
-            let element = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
-            return element.map { "\($0.elementType.rawValue) '\($0.label.prefix(40))' \($0.frame)" } ?? "nothing"
-        }
-        func step(_ name: String, _ button: XCUIRemote.Button) {
-            remote.press(button)
+        for panel in ["glass", "plain", "card"] {
+            let app = XCUIApplication()
+            app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_PANEL": panel]
+            app.launch()
+            sleep(15)
+            func focused() -> String {
+                let element = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
+                return element.map { "\($0.elementType.rawValue) '\($0.label.prefix(40))' x\(Int($0.frame.minX)) y\(Int($0.frame.minY)) w\(Int($0.frame.width))" } ?? "nothing"
+            }
+            func step(_ name: String, _ button: XCUIRemote.Button) {
+                remote.press(button)
+                sleep(2)
+                print("VIDEO focus \(panel), after \(name): \(focused())")
+            }
+            press(.select)
+            sleep(30)
+            press(.select)
             sleep(3)
-            print("VIDEO focus after \(name): \(focused())")
+            var tries = 0
+            while !focused().contains("w117"), tries < 4 { step("down to the tabs", .down); tries += 1 }
+            step("right", .right)
+            step("right", .right)
+            sleep(3)
+            photograph("60 \(panel) timeline tab")
+            step("down", .down)
+            photograph("61 \(panel) went down")
+            step("right", .right)
+            step("right", .right)
+            photograph("62 \(panel) moved right")
+            step("select", .select)
+            sleep(4)
+            photograph("63 \(panel) after select")
+            app.terminate()
         }
-        press(.select)
-        sleep(35)
-        press(.select)
-        sleep(3)
-        step("down", .down)
-        step("right to chapters", .right)
-        step("down into chapters", .down)
-        step("down again", .down)
-        step("right in chapters", .right)
-        photograph("60 in chapters")
-        step("up", .up)
-        step("up again", .up)
-        step("right to timeline", .right)
-        sleep(4)
-        let buttons = app.buttons.allElementsBoundByIndex.map { "\($0.label.prefix(24)) \($0.frame) enabled \($0.isEnabled)" }
-        print("VIDEO buttons: \(buttons.prefix(14))")
-        step("down into timeline", .down)
-        photograph("61 in timeline")
-        step("down again", .down)
-        step("right in timeline", .right)
-        step("right in timeline", .right)
-        photograph("62 timeline right")
-        step("select", .select)
-        photograph("63 after select")
-        app.terminate()
     }
 
     func testTimeline() {

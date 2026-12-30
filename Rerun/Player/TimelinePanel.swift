@@ -31,7 +31,7 @@ struct TimelinePanel: View {
                                 .frame(width: 280, alignment: .leading)
                             }
                         }
-                        .buttonStyle(.borderless)
+                        .modifier(ProbeButton())
                         .id(frame.id)
                     }
                 }
@@ -39,8 +39,7 @@ struct TimelinePanel: View {
                 .padding(.vertical, 26)
             }
             .scrollIndicators(.hidden)
-            .glass(in: .rect(cornerRadius: 44))
-            .clipShape(.rect(cornerRadius: 44))
+            .modifier(ProbePanel())
             .onAppear {
                 let now = currentTime()
                 if let nearest = frames.last(where: { $0.time <= now }) {
@@ -72,5 +71,23 @@ private struct Still: View {
             }
             .clipped()
             .task { image = await ImageStore.still(frame) }
+    }
+}
+
+private let probePanel = ProcessInfo.processInfo.environment["RERUN_PANEL"] ?? "glass"
+
+private struct ProbePanel: ViewModifier {
+    func body(content: Content) -> some View {
+        if probePanel == "glass" {
+            content.glass(in: .rect(cornerRadius: 44)).clipShape(.rect(cornerRadius: 44))
+        } else {
+            content
+        }
+    }
+}
+
+private struct ProbeButton: ViewModifier {
+    func body(content: Content) -> some View {
+        if probePanel == "card" { content.buttonStyle(.card) } else { content.buttonStyle(.borderless) }
     }
 }
