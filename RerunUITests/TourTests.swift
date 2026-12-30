@@ -33,19 +33,16 @@ final class TourTests: XCTestCase {
     func testWatchLater() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         photograph("49 at start")
-        press(.down) // First shelf
+        press(.down, times: 2) // Past Live Now to the videos
         sleep(2)
         remote.press(.select, forDuration: 1.5)
         sleep(2)
         photograph("50 video menu")
-        let tree = XCTAttachment(string: app.debugDescription)
-        tree.name = "50 tree"
-        tree.lifetime = .keepAlways
-        self.add(tree)
         press(.select)
         sleep(3)
         photograph("51 home with watch later")
         press(.menu)
+        sleep(2)
         press(.right)
         sleep(3)
         photograph("52 library with watch later")
@@ -174,7 +171,6 @@ final class TourTests: XCTestCase {
         app.launchEnvironment["RERUN_DEMO"] = channels
         app.launch()
         sleep(15)
-        press(.down) // From the menu to the page
         return app
     }
 
