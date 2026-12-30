@@ -79,6 +79,44 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
+    func testProbeFocus() {
+        let app = launchDemo("gamesdonequick")
+        func focused() -> String {
+            let element = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
+            return element.map { "\($0.elementType.rawValue) '\($0.label.prefix(40))' \($0.frame)" } ?? "nothing"
+        }
+        func step(_ name: String, _ button: XCUIRemote.Button) {
+            remote.press(button)
+            sleep(3)
+            print("VIDEO focus after \(name): \(focused())")
+        }
+        press(.select)
+        sleep(35)
+        press(.select)
+        sleep(3)
+        step("down", .down)
+        step("right to chapters", .right)
+        step("down into chapters", .down)
+        step("down again", .down)
+        step("right in chapters", .right)
+        photograph("60 in chapters")
+        step("up", .up)
+        step("up again", .up)
+        step("right to timeline", .right)
+        sleep(4)
+        let buttons = app.buttons.allElementsBoundByIndex.map { "\($0.label.prefix(24)) \($0.frame) enabled \($0.isEnabled)" }
+        print("VIDEO buttons: \(buttons.prefix(14))")
+        step("down into timeline", .down)
+        photograph("61 in timeline")
+        step("down again", .down)
+        step("right in timeline", .right)
+        step("right in timeline", .right)
+        photograph("62 timeline right")
+        step("select", .select)
+        photograph("63 after select")
+        app.terminate()
+    }
+
     func testTimeline() {
         let app = launchDemo("gamesdonequick")
         press(.select) // Play
