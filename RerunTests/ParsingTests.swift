@@ -58,7 +58,7 @@ final class ParsingTests: XCTestCase {
         XCTAssertFalse(AdBlocker.hasAds(in: "#EXTINF:10.000,\n0.ts"), "An ordinary VOD")
     }
 
-    func testQuickSkipsGetLongerUpToFiveMinutes() {
+    func testQuickSkipsGetLongerUpToALimit() {
         var skips = SkipAccelerator()
         var position = 1000.0
         var jumps: [Double] = []
@@ -67,7 +67,7 @@ final class ParsingTests: XCTestCase {
             jumps.append(target - position)
             position = target
         }
-        XCTAssertEqual(jumps, [10, 10, 10, 30, 30, 60, 60, 120, 180, 300, 300, 300])
+        XCTAssertEqual(jumps, [10, 10, 10, 30, 30, 60, 60, 120, 150, 150, 150, 150])
         XCTAssertEqual(skips.target(from: position, to: position - 10, now: 4.9), position - 10, "Turning round starts again")
         XCTAssertEqual(skips.target(from: position, to: position + 10, now: 20), position + 10, "So does a pause")
         XCTAssertNil(skips.target(from: position, to: position + 900, now: 40), "Scrubbing and chapters are left alone")

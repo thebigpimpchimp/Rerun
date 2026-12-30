@@ -23,7 +23,7 @@ The player is Apple's own, so it works like the Apple TV app:
 
 | Press | What happens |
 | --- | --- |
-| Left or right | Back or forward 10 seconds. Press quickly several times and each skip gets longer, up to 5 minutes |
+| Left or right | Back or forward 10 seconds. Press quickly several times and each skip gets longer, up to 2½ minutes |
 | Centre | Pause, then swipe to scrub |
 | Down | Info, and Chapters: a still for each game and every ten minutes or so, to jump to |
 | Up, then a transport bar button | Quality, speed, "Watch From the Start" on live streams |

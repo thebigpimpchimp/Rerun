@@ -1,9 +1,9 @@
 import Foundation
 
-/// Makes skips longer the more often you press in a row, up to five minutes a press.
+/// Makes skips longer the more often you press in a row, up to two and a half minutes a press.
 struct SkipAccelerator {
     /// Seconds for the first press, the second, and so on. The last one repeats.
-    static let steps: [Double] = [10, 10, 10, 30, 30, 60, 60, 120, 180, 300]
+    static let steps: [Double] = [10, 10, 10, 30, 30, 60, 60, 120, 150]
     /// How soon the next press has to come to count as the same run.
     static let pause = 1.0
 
