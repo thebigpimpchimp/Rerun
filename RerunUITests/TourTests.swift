@@ -30,6 +30,26 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
+    func testWatchLater() {
+        let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
+        press(.down) // First shelf
+        sleep(2)
+        remote.press(.select, forDuration: 1.5)
+        sleep(2)
+        photograph("50 video menu")
+        let add = app.buttons["Add to Watch Later"].firstMatch
+        for _ in 0..<5 where !add.hasFocus { press(.down) }
+        XCTAssertTrue(add.hasFocus)
+        press(.select)
+        sleep(3)
+        photograph("51 home with watch later")
+        press(.menu)
+        press(.right)
+        sleep(3)
+        photograph("52 library with watch later")
+        app.terminate()
+    }
+
     /// Eight quick presses should travel much further than eight tens.
     func testQuickSkipping() {
         let app = launchDemo("gamesdonequick")
