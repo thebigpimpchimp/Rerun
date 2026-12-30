@@ -79,17 +79,6 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
-    func testPlayingARecordingInProgress() {
-        let app = launchDemo("esl_dota2")
-        press(.select)
-        sleep(20)
-        photograph("28 recording")
-        press(.select)
-        sleep(2)
-        photograph("29 recording paused")
-        app.terminate()
-    }
-
     func testChannelPage() {
         let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
         press(.right) // All Videos

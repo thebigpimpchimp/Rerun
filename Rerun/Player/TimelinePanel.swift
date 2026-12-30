@@ -35,10 +35,12 @@ struct TimelinePanel: View {
                         .id(frame.id)
                     }
                 }
-                .padding(.vertical, 20)
+                .padding(.horizontal, 36)
+                .padding(.vertical, 26)
             }
-            .scrollClipDisabled()
             .scrollIndicators(.hidden)
+            .glass(in: .rect(cornerRadius: 44))
+            .clipShape(.rect(cornerRadius: 44))
             .onAppear {
                 let now = currentTime()
                 if let nearest = frames.last(where: { $0.time <= now }) {
