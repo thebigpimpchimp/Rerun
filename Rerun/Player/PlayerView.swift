@@ -175,7 +175,7 @@ struct PlayerView: UIViewControllerRepresentable {
             guard let video, let extras = try? await settings.api.extras(videoID: video.id), !Task.isCancelled else { return }
 
             if let storyboard = extras.storyboard, let controller {
-                let panel = UIHostingController(rootView: TimelinePanel(
+                controller.customInfoViewControllers = [TimelinePanel(
                     frames: storyboard.overview(limit: 90),
                     chapters: extras.chapters,
                     currentTime: { [weak player] in player?.currentTime().seconds ?? 0 },
@@ -183,11 +183,7 @@ struct PlayerView: UIViewControllerRepresentable {
                         self?.seek(to: $0)
                         self?.player.play()
                     }
-                ))
-                panel.title = "Timeline"
-                panel.view.backgroundColor = .clear
-                panel.preferredContentSize = CGSize(width: 0, height: 270)
-                controller.customInfoViewControllers = [panel]
+                )]
             }
 
             if extras.chapters.count > 1 {

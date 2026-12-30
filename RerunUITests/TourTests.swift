@@ -79,66 +79,42 @@ final class TourTests: XCTestCase {
         app.terminate()
     }
 
-    func testProbeFocus() {
-        for panel in ["glass", "plain", "card"] {
-            let app = XCUIApplication()
-            app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_PANEL": panel]
-            app.launch()
-            sleep(15)
-            func focused() -> String {
-                let element = app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
-                return element.map { "\($0.elementType.rawValue) '\($0.label.prefix(40))' x\(Int($0.frame.minX)) y\(Int($0.frame.minY)) w\(Int($0.frame.width))" } ?? "nothing"
-            }
-            func step(_ name: String, _ button: XCUIRemote.Button) {
-                remote.press(button)
-                sleep(2)
-                print("VIDEO focus \(panel), after \(name): \(focused())")
-            }
-            press(.select)
-            sleep(30)
-            press(.select)
-            sleep(3)
-            var tries = 0
-            while !focused().contains("w117"), tries < 4 { step("down to the tabs", .down); tries += 1 }
-            step("right", .right)
-            step("right", .right)
-            sleep(3)
-            photograph("60 \(panel) timeline tab")
-            step("down", .down)
-            photograph("61 \(panel) went down")
-            step("right", .right)
-            step("right", .right)
-            photograph("62 \(panel) moved right")
-            step("select", .select)
-            sleep(4)
-            photograph("63 \(panel) after select")
-            app.terminate()
-        }
-    }
-
+    /// Picks a still from the timeline and checks that the video jumps to it.
     func testTimeline() {
         let app = launchDemo("gamesdonequick")
         press(.select) // Play
-        sleep(35)      // Long enough for the chapters and stills to arrive
+        sleep(35)      // Long enough for the stills to arrive
         press(.select)
         sleep(3)
+        // The first press may only wake the controls. "Info" is the first tab, and 117 points wide.
+        for _ in 0..<4 where Int(focused(in: app)?.frame.width ?? 0) != 117 {
+            press(.down)
+            sleep(2)
+        }
+        press(.right, times: 2)
+        sleep(4)
+        photograph("50 timeline")
         press(.down)
-        sleep(3)
-        photograph("50 info")
-        press(.right)
-        sleep(3)
-        photograph("51 chapters")
-        press(.right)
-        sleep(6)
-        photograph("52 timeline")
-        press(.down)
+        sleep(1)
         press(.right, times: 3)
         sleep(2)
-        photograph("53 timeline moved")
+        photograph("51 on a still")
+        let still = focused(in: app)?.label ?? "nothing"
+        print("VIDEO timeline highlight is on: \(still)")
+        XCTAssertTrue(still.hasPrefix("Jump to"), "The remote can't get into the timeline")
         press(.select)
-        sleep(5)
-        photograph("54 jumped")
+        sleep(8)
+        photograph("52 jumped")
+        press(.menu)
+        sleep(2)
+        press(.select)
+        sleep(3)
+        photograph("53 where it landed")
         app.terminate()
+    }
+
+    private func focused(in app: XCUIApplication) -> XCUIElement? {
+        app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).allElementsBoundByIndex.last
     }
 
     func testChannelPage() {
