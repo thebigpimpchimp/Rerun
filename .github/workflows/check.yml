@@ -1,0 +1,62 @@
+name: Check against Twitch
+
+# Runs the app in an Apple TV simulator, signed out, against the real Twitch.
+# Start it by hand when something stops loading, to see what Twitch changed.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Test to run, such as RerunTests or RerunUITests/TourTests
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Test in the simulator
+        run: |
+          set -o pipefail
+          device=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          tvs = [(r, d["udid"], d["name"]) for r, ds in json.load(sys.stdin)["devices"].items() if "tvOS" in r for d in ds if "4K" in d["name"] and "1080" not in d["name"]]
+          print(sorted(tvs)[-1][1])')
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" | tail -1
+          xcodebuild test \
+            -project Rerun.xcodeproj \
+            -scheme Rerun \
+            -destination "id=$device" \
+            -derivedDataPath build/derived \
+            -resultBundlePath build/results.xcresult \
+            ${{ inputs.only && format('-only-testing:{0}', inputs.only) || '' }} \
+            CODE_SIGNING_ALLOWED=NO | tee test.log
+
+      - name: Save screenshots and a summary to the "checks" branch
+        if: always()
+        run: |
+          mkdir -p out/shots
+          grep -E 'error:|warning: .*Rerun/|^(QUERY|SIGN-IN|LIBRARY|VIDEO|LIVE) |Test Case.*(passed|failed)|\*\* ' test.log > out/summary.txt || true
+          tail -60 test.log > out/tail.txt || true
+          xcrun xcresulttool export attachments --path build/results.xcresult --output-path out/raw || true
+          python3 - <<'PY'
+          import json, os, re, shutil
+          raw = "out/raw"
+          if os.path.exists(f"{raw}/manifest.json"):
+              for test in json.load(open(f"{raw}/manifest.json")):
+                  for shot in test["attachments"]:
+                      name = re.sub(r"_\d+_[0-9A-F-]{36}", "", shot["suggestedHumanReadableName"])
+                      shutil.move(f"{raw}/{shot['exportedFileName']}", f"out/shots/{name}")
+          PY
+          rm -rf out/raw
+          for shot in out/shots/*.png; do [ -f "$shot" ] && sips -s format jpeg -Z 1920 "$shot" --out "${shot%.png}.jpg" >/dev/null && rm "$shot"; done
+          cd out
+          git init -q -b checks
+          git add -A
+          git -c user.name=checks -c user.email=checks@users.noreply.github.com commit -qm "Results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" checks
