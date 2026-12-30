@@ -1,0 +1,170 @@
+Application, 0x109e3d180, pid: 41420, label: 'Rerun' <App element pid: 41420>
+  Window (Main), 0x109e40530, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4389438048.8>
+    Other, 0x109e417d0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4389591312.9>
+      Other, 0x109e418f0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4389671440.11>
+        Other, 0x109e41680, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4372614704.14>
+          Other, 0x109e300a0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4390172432.17>
+            Other, 0x109e41a10, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4387353488.19>
+              Other, 0x109e41b30, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4389417632.24>
+                Other, 0x109e41c50, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4388542480.30>
+                  Other, 0x109e41d70, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4389369360.36>
+                    Other, 0x109f3c3f0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4387334896.45>
+                      Other, 0x109f3d6b0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4387281984.53>
+                        Other, 0x109f3cd40, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4372679392.61>
+                          Other, 0x109f3dad0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4372685904.68>
+                            Other, 0x109f3fff0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4372734992.70>
+                              Other, 0x109f40110, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4372667168.72>
+                                Other, 0x109f40230, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4387961024.73>
+                                  Image, 0x109f40350, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4390080240.74>
+                                  ScrollView, 0x109f40470, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4396532736.75>
+                                    Other, 0x109f40590, {{0.0, -447.0}, {1840.0, 1886.0}} <AX element pid: 41420, elementOrHash.elementID: 4387458928.76>
+                                      Button, 0x109f406b0, {{80.0, 91.0}, {153.0, 66.0}}, label: 'Play' <AX element pid: 41420, elementOrHash.elementID: 4390106400.77>
+                                        Image, 0x109f407d0, {{113.5, 111.0}, {22.0, 25.0}}, identifier: 'play.fill', label: 'Play' <AX element pid: 41420, elementOrHash.elementID: 4390105936.84>
+                                        StaticText, 0x109f408f0, {{80.0, 91.0}, {153.0, 66.0}}, label: 'Play' <AX element pid: 41420, elementOrHash.elementID: 4390107072.85>
+                                      Button, 0x109f40a10, {{261.0, 91.0}, {233.5, 66.0}}, label: 'All Videos' <AX element pid: 41420, elementOrHash.elementID: 4390110512.4>
+                                        Image, 0x109f40b30, {{294.5, 110.5}, {26.5, 26.5}}, identifier: 'square.grid.2x2', label: 'Grid View' <AX element pid: 41420, elementOrHash.elementID: 4390110048.86>
+                                        StaticText, 0x109f40c50, {{261.0, 91.0}, {233.5, 66.0}}, label: 'All Videos' <AX element pid: 41420, elementOrHash.elementID: 4390111184.87>
+                                      StaticText, 0x109f40d70, {{80.0, 209.0}, {153.5, 45.5}}, label: 'Live Now' <AX element pid: 41420, elementOrHash.elementID: 4389891968.78>
+                                      ScrollView, 0x109f40e90, {{0.0, 274.5}, {1920.0, 346.0}} <AX element pid: 41420, elementOrHash.elementID: 4380601344.79>
+                                        Other, 0x109f40fb0, {{80.0, 274.5}, {10310.0, 346.0}} <AX element pid: 41420, elementOrHash.elementID: 4373057424.88>
+                                          Other, 0x109f410d0, {{80.0, 274.5}, {2210.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387915808.91>
+                                            Button, 0x109f411f0, {{80.0, 274.5}, {410.0, 230.5}}, label: 'LIVE, 44K, zackrawrr · Just Chatting, [DROPS ON] IM BACK--CUBA ALL NEWS+ANNOUNCEMENT TODAY VIBECODING +FOREVER WOW BIG DAY HUGE DRAMA NEW GAMES BIG NEWS !restedXP| @asmongold247' <AX element pid: 41420, elementOrHash.elementID: 4388572992.5>
+                                              Image, 0x109f41490, {{66.2, 266.8}, {437.5, 246.0}} <AX element pid: 41420, elementOrHash.elementID: 4388553664.109>
+                                              StaticText, 0x109f415b0, {{96.1, 465.8}, {45.4, 25.6}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4389004656.110>
+                                              Image, 0x109f416d0, {{393.3, 469.5}, {28.8, 18.7}}, identifier: 'eye', label: 'Show' <AX element pid: 41420, elementOrHash.elementID: 4388953152.111>
+                                              StaticText, 0x109f417f0, {{432.8, 465.8}, {41.1, 25.6}}, label: '44K' <AX element pid: 41420, elementOrHash.elementID: 4388783632.112>
+                                              StaticText, 0x109f41910, {{80.0, 527.0}, {254.5, 27.5}}, label: 'zackrawrr · Just Chatting' <AX element pid: 41420, elementOrHash.elementID: 4389012784.113>
+                                              StaticText, 0x109f41a30, {{80.0, 558.5}, {396.5, 62.0}}, label: '[DROPS ON] IM BACK--CUBA ALL NEWS+ANNOUNCEMENT TODAY VIBECODING +FOREVER WOW BIG DAY HUGE DRAMA NEW GAMES BIG NEWS !restedXP| @asmongold247' <AX element pid: 41420, elementOrHash.elementID: 4389217888.114>
+                                            Button, 0x109f41b50, {{530.0, 274.5}, {410.0, 230.5}}, label: 'LIVE, 43K, Jynxzi · Chess, [729/730] 🔴 JYNXZI x GOTHAM CHESS 🔴' <AX element pid: 41420, elementOrHash.elementID: 4389246320.94>
+                                              Image, 0x109f41c70, {{530.0, 274.5}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4389303056.115>
+                                              StaticText, 0x109f41d90, {{558.0, 461.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4388965776.116>
+                                              Image, 0x109f41eb0, {{836.5, 464.5}, {27.0, 17.5}}, identifier: 'eye', label: 'Show' <AX element pid: 41420, elementOrHash.elementID: 4388694608.117>
+                                              StaticText, 0x109f41fd0, {{873.5, 461.0}, {38.5, 24.0}}, label: '43K' <AX element pid: 41420, elementOrHash.elementID: 4389129104.118>
+                                              StaticText, 0x109f420f0, {{530.0, 527.0}, {146.0, 27.5}}, label: 'Jynxzi · Chess' <AX element pid: 41420, elementOrHash.elementID: 4389320064.119>
+                                              StaticText, 0x109f42210, {{530.0, 558.5}, {264.0, 62.0}}, label: '[729/730] 🔴 JYNXZI x GOTHAM CHESS 🔴' <AX element pid: 41420, elementOrHash.elementID: 4389002048.120>
+                                            Button, 0x109f42330, {{980.0, 274.5}, {410.0, 230.5}}, label: 'LIVE, 30K, HasanAbi · Just Chatting, SENATE COMMITEES🗽HAVANA BOMBING BACKLASH🗽CUBA TALKS? 🗽PREDICTIONS🗽END OF THE YEAR REVIEW🗽' <AX element pid: 41420, elementOrHash.elementID: 4387898784.95>
+                                              Image, 0x109f42570, {{980.0, 274.5}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387843792.121>
+                                              StaticText, 0x109f42690, {{1008.0, 461.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4387892128.122>
+                                              Image, 0x109f427b0, {{1286.5, 464.5}, {27.0, 17.5}}, identifier: 'eye', label: 'Show' <AX element pid: 41420, elementOrHash.elementID: 4387846208.123>
+                                              StaticText, 0x109f428d0, {{1323.5, 461.0}, {38.5, 24.0}}, label: '30K' <AX element pid: 41420, elementOrHash.elementID: 4387897392.124>
+                                              StaticText, 0x109f429f0, {{980.0, 527.0}, {252.5, 27.5}}, label: 'HasanAbi · Just Chatting' <AX element pid: 41420, elementOrHash.elementID: 4387897856.125>
+                                              StaticText, 0x109f42b10, {{980.0, 558.5}, {409.0, 62.0}}, label: 'SENATE COMMITEES🗽HAVANA BOMBING BACKLASH🗽CUBA TALKS? 🗽PREDICTIONS🗽END OF THE YEAR REVIEW🗽' <AX element pid: 41420, elementOrHash.elementID: 4387898320.126>
+                                            Button, 0x109f42c30, {{1430.0, 274.5}, {410.0, 230.5}}, label: 'LIVE, 30K, Tumblurr · Just Chatting, 😭ULTIMA STREAM 2026😭' <AX element pid: 41420, elementOrHash.elementID: 4387902432.96>
+                                              Image, 0x109f42d50, {{1430.0, 274.5}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387831696.127>
+                                              StaticText, 0x109f42e70, {{1458.0, 461.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4387832160.128>
+                                              Image, 0x109f42f90, {{1736.5, 464.5}, {27.0, 17.5}}, identifier: 'eye', label: 'Show' <AX element pid: 41420, elementOrHash.elementID: 4387903104.129>
+                                              StaticText, 0x109f430b0, {{1773.5, 461.0}, {38.5, 24.0}}, label: '30K' <AX element pid: 41420, elementOrHash.elementID: 4387903568.130>
+                                              StaticText, 0x109f431d0, {{1430.0, 527.0}, {245.5, 27.5}}, label: 'Tumblurr · Just Chatting' <AX element pid: 41420, elementOrHash.elementID: 4387904032.131>
+                                              StaticText, 0x109f432f0, {{1430.0, 558.5}, {314.5, 62.0}}, label: '😭ULTIMA STREAM 2026😭' <AX element pid: 41420, elementOrHash.elementID: 4387857456.132>
+                                            Button, 0x109f43410, {{1880.0, 274.5}, {410.0, 230.5}}, label: 'LIVE, 29K, eliasn97 · Monopoly Plus, Monopoly mit dem Squad 🤯🔥 |   !lyora !eligella !gaming !uncut !clips' <AX element pid: 41420, elementOrHash.elementID: 4387834208.97>
+                                              Image, 0x109f43530, {{1880.0, 274.5}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387833744.133>
+                                              StaticText, 0x109f43650, {{1908.0, 461.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4387834880.134>
+                                              Image, 0x109f43770, {{2186.5, 464.5}, {27.0, 17.5}}, identifier: 'eye', label: 'Show' <AX element pid: 41420, elementOrHash.elementID: 4387835344.135>
+                                              StaticText, 0x109f43890, {{2223.5, 461.0}, {38.5, 24.0}}, label: '29K' <AX element pid: 41420, elementOrHash.elementID: 4387857920.136>
+                                              StaticText, 0x109f439b0, {{1880.0, 527.0}, {253.0, 27.5}}, label: 'eliasn97 · Monopoly Plus' <AX element pid: 41420, elementOrHash.elementID: 4387858384.137>
+                                              StaticText, 0x109f43ad0, {{1880.0, 558.5}, {381.0, 62.0}}, label: 'Monopoly mit dem Squad 🤯🔥 |   !lyora !eligella !gaming !uncut !clips' <AX element pid: 41420, elementOrHash.elementID: 4387859200.138>
+                                      StaticText, 0x109f43bf0, {{80.0, 672.5}, {493.0, 45.5}}, label: 'New From Your Subscriptions' <AX element pid: 41420, elementOrHash.elementID: 4387916736.80>
+                                      ScrollView, 0x109f43d10, {{0.0, 738.0}, {1920.0, 346.5}} <AX element pid: 41420, elementOrHash.elementID: 4421471744.81>
+                                        Other, 0x109f43e30, {{80.0, 738.0}, {8960.0, 346.5}} <AX element pid: 41420, elementOrHash.elementID: 4390006640.89>
+                                          Other, 0x109f43f50, {{80.0, 738.0}, {2210.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387932496.92>
+                                            Button, 0x109f44070, {{80.0, 738.0}, {410.0, 230.5}}, label: '7h 11m, Chess · 11 hours ago, FIDE World Blitz Chess Championship 2026: Magnus Carlsen Defends! ft. Nodirbek, Arjun & More! Day 1' <AX element pid: 41420, elementOrHash.elementID: 4387920400.98>
+                                              Image, 0x109f442b0, {{80.0, 738.0}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387917200.139>
+                                              StaticText, 0x109f443d0, {{80.0, 738.0}, {410.0, 230.5}}, label: '7h 11m' <AX element pid: 41420, elementOrHash.elementID: 4387918336.140>
+                                              StaticText, 0x109f444f0, {{80.0, 990.5}, {208.5, 27.5}}, label: 'Chess · 11 hours ago' <AX element pid: 41420, elementOrHash.elementID: 4387919472.141>
+                                              StaticText, 0x109f44610, {{80.0, 1022.0}, {408.0, 62.0}}, label: 'FIDE World Blitz Chess Championship 2026: Magnus Carlsen Defends! ft. Nodirbek, Arjun & More! Day 1' <AX element pid: 41420, elementOrHash.elementID: 4387919936.142>
+                                            Button, 0x109e41e90, {{530.0, 738.0}, {410.0, 230.5}}, label: '11h 6m, GamesDoneQuick · 22 hours ago, The Grinch 2: Saving Christmas - Any% speedrun - !hotfix !schedule' <AX element pid: 41420, elementOrHash.elementID: 4387922464.99>
+                                              Image, 0x109e41fb0, {{530.0, 738.0}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387917664.143>
+                                              StaticText, 0x109e420d0, {{530.0, 738.0}, {410.0, 230.5}}, label: '11h 6m' <AX element pid: 41420, elementOrHash.elementID: 4387922000.144>
+                                              StaticText, 0x109e421f0, {{530.0, 990.5}, {335.5, 27.5}}, label: 'GamesDoneQuick · 22 hours ago' <AX element pid: 41420, elementOrHash.elementID: 4387923136.145>
+                                              StaticText, 0x109e42310, {{530.0, 1022.0}, {382.5, 62.0}}, label: 'The Grinch 2: Saving Christmas - Any% speedrun - !hotfix !schedule' <AX element pid: 41420, elementOrHash.elementID: 4387923600.146>
+                                            Button, 0x109e42430, {{980.0, 738.0}, {410.0, 230.5}}, label: '22h 8m, ESL_DOTA2 · Live now, from the start, HIGHLIGHTS : RISE vs HULIGANI - DreamLeague S30' <AX element pid: 41420, elementOrHash.elementID: 4387928064.100>
+                                              Image, 0x109e42550, {{980.0, 738.0}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387921216.147>
+                                              StaticText, 0x109e42670, {{980.0, 738.0}, {410.0, 230.5}}, label: '22h 8m' <AX element pid: 41420, elementOrHash.elementID: 4387924848.148>
+                                              StaticText, 0x109e42790, {{980.0, 990.5}, {378.0, 27.5}}, label: 'ESL_DOTA2 · Live now, from the start' <AX element pid: 41420, elementOrHash.elementID: 4387927136.149>
+                                              StaticText, 0x109e428b0, {{980.0, 1022.0}, {388.5, 62.0}}, label: 'HIGHLIGHTS : RISE vs HULIGANI - DreamLeague S30' <AX element pid: 41420, elementOrHash.elementID: 4387927600.150>
+                                            Button, 0x109e429d0, {{1430.0, 738.0}, {410.0, 230.5}}, label: '6h 42m, Chess · yesterday, FIDE World Blitz Chess Championship 2026: Magnus Carlsen Defends! ft. Nodirbek, Arjun & More! Day 1' <AX element pid: 41420, elementOrHash.elementID: 4387931568.101>
+                                              Image, 0x109e42c10, {{1430.0, 738.0}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387925664.151>
+                                              StaticText, 0x109e42d30, {{1430.0, 738.0}, {410.0, 230.5}}, label: '6h 42m' <AX element pid: 41420, elementOrHash.elementID: 4387926128.152>
+                                              StaticText, 0x109e42e50, {{1430.0, 990.5}, {181.0, 27.5}}, label: 'Chess · yesterday' <AX element pid: 41420, elementOrHash.elementID: 4387926592.153>
+                                              StaticText, 0x109e42f70, {{1430.0, 1022.0}, {408.0, 62.0}}, label: 'FIDE World Blitz Chess Championship 2026: Magnus Carlsen Defends! ft. Nodirbek, Arjun & More! Day 1' <AX element pid: 41420, elementOrHash.elementID: 4387930784.154>
+                                            Button, 0x109e43090, {{1880.0, 738.0}, {410.0, 230.5}}, label: '12h 6m, GamesDoneQuick · 2 days ago, Hollow Knight 100% Completion RTA by @QuacksilverPlays - GDQ Hotfix Speedruns - !hotfix !schedule' <AX element pid: 41420, elementOrHash.elementID: 4387935216.102>
+                                              Image, 0x109e432e0, {{1880.0, 738.0}, {410.0, 230.5}} <AX element pid: 41420, elementOrHash.elementID: 4387929808.155>
+                                              StaticText, 0x109e43400, {{1880.0, 738.0}, {410.0, 230.5}}, label: '12h 6m' <AX element pid: 41420, elementOrHash.elementID: 4387930272.156>
+                                              StaticText, 0x109e43520, {{1880.0, 990.5}, {312.5, 27.5}}, label: 'GamesDoneQuick · 2 days ago' <AX element pid: 41420, elementOrHash.elementID: 4387933968.157>
+                                              StaticText, 0x109e43640, {{1880.0, 1022.0}, {410.0, 62.0}}, label: 'Hollow Knight 100% Completion RTA by @QuacksilverPlays - GDQ Hotfix Speedruns - !hotfix !schedule' <AX element pid: 41420, elementOrHash.elementID: 4387934432.158>
+                                      StaticText, 0x109e43760, {{80.0, 1136.5}, {315.0, 45.5}}, label: 'Your Subscriptions' <AX element pid: 41420, elementOrHash.elementID: 4387939072.82>
+                                      ScrollView, 0x109e43880, {{0.0, 1202.0}, {1920.0, 237.0}} <AX element pid: 41420, elementOrHash.elementID: 4380058112.83>
+                                        Other, 0x109e439a0, {{80.0, 1202.0}, {1310.0, 237.0}} <AX element pid: 41420, elementOrHash.elementID: 4372874960.90>
+                                          Other, 0x109e43ac0, {{80.0, 1202.0}, {1310.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387955424.93>
+                                            Button, 0x109e43be0, {{80.0, 1202.0}, {185.0, 185.0}}, label: 'LIVE, BobRoss' <AX element pid: 41420, elementOrHash.elementID: 4387941456.103>
+                                              Image, 0x109e43d00, {{80.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387939536.159>
+                                              StaticText, 0x109e43e20, {{151.5, 1367.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4387940000.160>
+                                              StaticText, 0x109e43f40, {{123.0, 1409.0}, {99.0, 30.0}}, label: 'BobRoss' <AX element pid: 41420, elementOrHash.elementID: 4387940672.161>
+                                            Button, 0x109e44060, {{305.0, 1202.0}, {185.0, 185.0}}, label: 'Chess' <AX element pid: 41420, elementOrHash.elementID: 4387943632.104>
+                                              Image, 0x109e44180, {{305.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387942384.162>
+                                              StaticText, 0x109e442a0, {{305.0, 1202.0}, {185.0, 185.0}}, label: 'Chess' <AX element pid: 41420, elementOrHash.elementID: 4387942848.163>
+                                            Button, 0x109e443c0, {{530.0, 1202.0}, {185.0, 185.0}}, label: 'CriticalRole' <AX element pid: 41420, elementOrHash.elementID: 4387946288.105>
+                                              Image, 0x109e444e0, {{530.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387945360.164>
+                                              StaticText, 0x109e44600, {{530.0, 1202.0}, {185.0, 185.0}}, label: 'CriticalRole' <AX element pid: 41420, elementOrHash.elementID: 4387945824.165>
+                                            Button, 0x109e44720, {{755.0, 1202.0}, {185.0, 185.0}}, label: 'LIVE, ESL_DOTA2' <AX element pid: 41420, elementOrHash.elementID: 4387948496.106>
+                                              Image, 0x109e44840, {{755.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387947568.166>
+                                              StaticText, 0x109e44960, {{826.5, 1367.0}, {42.5, 24.0}}, label: 'LIVE' <AX element pid: 41420, elementOrHash.elementID: 4387948032.167>
+                                              StaticText, 0x109e44a80, {{779.0, 1409.0}, {137.0, 30.0}}, label: 'ESL_DOTA2' <AX element pid: 41420, elementOrHash.elementID: 4387949120.168>
+                                            Button, 0x109e44ba0, {{980.0, 1202.0}, {185.0, 185.0}}, label: 'GamesDoneQuick' <AX element pid: 41420, elementOrHash.elementID: 4387951968.107>
+                                              Image, 0x109e44cc0, {{980.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387950720.169>
+                                              StaticText, 0x109e44de0, {{980.0, 1202.0}, {185.0, 185.0}}, label: 'GamesDoneQuick' <AX element pid: 41420, elementOrHash.elementID: 4387951184.170>
+                                            Button, 0x109e44f00, {{1205.0, 1202.0}, {185.0, 185.0}}, label: 'Monstercat' <AX element pid: 41420, elementOrHash.elementID: 4387954496.108>
+                                              Image, 0x109e45020, {{1205.0, 1202.0}, {185.0, 185.0}} <AX element pid: 41420, elementOrHash.elementID: 4387953248.171>
+                                              StaticText, 0x109e45140, {{1205.0, 1202.0}, {185.0, 185.0}}, label: 'Monstercat' <AX element pid: 41420, elementOrHash.elementID: 4387953712.172>
+              Other, 0x109d37460, {{0.0, -558.0}, {1920.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4388379552.25>
+                TabBar, 0x109d38960, {{0.0, -558.0}, {1920.0, 68.0}}, label: 'Menu' <AX element pid: 41420, elementOrHash.elementID: 4387354480.31>
+                  Other, 0x109d38a80, {{80.0, -576.0}, {200.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4389433440.37>
+                    Other, 0x109d38ba0, {{80.0, -576.0}, {200.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4389434416.46>
+                  Other, 0x109d38cc0, {{280.0, -576.0}, {1360.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4388411552.38>
+                    Other, 0x109d38de0, {{569.5, -567.0}, {183.5, 50.0}} <AX element pid: 41420, elementOrHash.elementID: 4372635888.47>
+                  Other, 0x109d38f00, {{560.5, -576.0}, {799.5, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4372635456.39>
+                    ScrollView, 0x109d39020, {{560.5, -576.0}, {799.5, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4379146752.48>
+                      Button, 0x109d39140, {{599.5, -559.8}, {123.5, 35.5}}, identifier: 'house', label: 'Home' <AX element pid: 41420, elementOrHash.elementID: 4387365936.54>
+                        Image, 0x109d39260, {{599.5, -559.8}, {42.0, 35.5}}, identifier: 'house', label: 'home' <AX element pid: 41420, elementOrHash.elementID: 4387369104.62>
+                      Button, 0x109d39380, {{788.0, -562.5}, {127.5, 41.0}}, identifier: 'square.stack.fill', label: 'Library' <AX element pid: 41420, elementOrHash.elementID: 4389422640.55>
+                        Image, 0x109d394a0, {{788.0, -562.5}, {33.0, 41.0}}, identifier: 'square.stack.fill', label: 'square.stack.fill' <AX element pid: 41420, elementOrHash.elementID: 4389834384.63>
+                      Button, 0x109d395c0, {{980.5, -558.8}, {129.5, 33.5}}, identifier: 'magnifyingglass', label: 'Search' <AX element pid: 41420, elementOrHash.elementID: 4389836384.56>
+                        Image, 0x109d396e0, {{980.5, -558.8}, {35.0, 33.5}}, identifier: 'magnifyingglass', label: 'Search' <AX element pid: 41420, elementOrHash.elementID: 4389838048.64>
+                      Button, 0x109d39800, {{1175.0, -560.0}, {146.0, 36.0}}, identifier: 'gearshape', label: 'Settings' <AX element pid: 41420, elementOrHash.elementID: 4372636352.57>
+                        Image, 0x109d39920, {{1175.0, -560.0}, {36.0, 36.0}}, identifier: 'gearshape', label: 'gearshape' <AX element pid: 41420, elementOrHash.elementID: 4372638928.65>
+                  Other, 0x109d39a40, {{1640.0, -576.0}, {200.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4388382720.40>
+                    Other, 0x109d39b60, {{1640.0, -576.0}, {200.0, 68.0}} <AX element pid: 41420, elementOrHash.elementID: 4387300304.49>
+    Other, 0x109d39c80, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4373146016.10>
+      Other, 0x109d39da0, {{-1920.0, -1080.0}, {5760.0, 3240.0}} <AX element pid: 41420, elementOrHash.elementID: 4390078672.12>
+      Other, 0x109d39ec0, {{0.0, 0.0}, {1920.0, 1080.0}} <AX element pid: 41420, elementOrHash.elementID: 4388507664.13>
+        Other, 0x109d39fe0, {{80.0, 254.0}, {458.0, 387.0}} <AX element pid: 41420, elementOrHash.elementID: 4390087984.15>
+          Other, 0x109d3a100, {{80.0, 254.0}, {458.0, 387.0}} <AX element pid: 41420, elementOrHash.elementID: 4390079728.18>
+            Other, 0x109d3a220, {{80.0, 254.0}, {458.0, 386.5}} <AX element pid: 41420, elementOrHash.elementID: 4389513712.20>
+              Other, 0x109f44730, {{80.0, 254.0}, {458.0, 386.5}} <AX element pid: 41420, elementOrHash.elementID: 4390088928.26>
+        Other, 0x109f44850, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4387973376.16>
+          Other, 0x109f44970, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4373154592.7>
+            Other, 0x109f44a90, {{557.0, 253.0}, {452.0, 110.0}} <AX element pid: 41420, elementOrHash.elementID: 4388599856.21>
+            Other, 0x109f44bb0, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4387288912.22>
+              Other, 0x109f44cd0, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4387378496.27>
+              CollectionView, 0x109f44df0, {{558.0, 239.0}, {450.0, 183.0}} <AX element pid: 41420, elementOrHash.elementID: 4379004928.174>
+                Other, 0x109f44f10, {{558.0, 239.0}, {450.0, 183.0}} <AX element pid: 41420, elementOrHash.elementID: 4373124592.175>
+                  Other, 0x109f45030, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4373122880.178>
+                Other, 0x109f45150, {{558.0, 254.0}, {450.0, 21.0}} <AX element pid: 41420, elementOrHash.elementID: 4373201584.176>
+                Cell, 0x109f45270, {{575.0, 274.4}, {416.0, 67.3}}, Focused <AX element pid: 41420, elementOrHash.elementID: 4373196688.173>
+                  Other, 0x109f45390, {{575.0, 274.4}, {416.0, 67.3}} <AX element pid: 41420, elementOrHash.elementID: 4373195632.179>
+                    Other, 0x109f454b0, {{579.0, 275.0}, {408.0, 66.0}} <AX element pid: 41420, elementOrHash.elementID: 4373155440.180>
+                      Other, 0x109f455d0, {{575.0, 271.0}, {416.0, 74.0}} <AX element pid: 41420, elementOrHash.elementID: 4373169040.181>
+                      Other, 0x109f456f0, {{575.0, 271.0}, {416.0, 74.0}} <AX element pid: 41420, elementOrHash.elementID: 4372734544.182>
+                        Other, 0x109f45810, {{575.0, 271.0}, {416.0, 74.0}} <AX element pid: 41420, elementOrHash.elementID: 4373005056.183>
+                        Other, 0x109f45930, {{575.0, 274.4}, {416.0, 67.3}} <AX element pid: 41420, elementOrHash.elementID: 4373226784.184>
+                          Other, 0x109f45a50, {{575.0, 274.4}, {416.0, 67.3}}, identifier: 'person.crop.circle', label: 'Go to zackrawrr' <AX element pid: 41420, elementOrHash.elementID: 4373197360.185>
+                            Image, 0x109f45b70, {{590.8, 290.7}, {35.2, 35.2}}, identifier: 'person.crop.circle', label: 'account' <AX element pid: 41420, elementOrHash.elementID: 4373199552.186>
+                Other, 0x109f45c90, {{558.0, 341.0}, {450.0, 21.0}} <AX element pid: 41420, elementOrHash.elementID: 4373217360.177>
+            Other, 0x109f45db0, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4390163312.23>
+              Other, 0x109f45ed0, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4390205152.29>
+                Other, 0x109f45ff0, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4373164224.35>
+                  Other, 0x109f46110, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4373164672.43>
+                    Other, 0x109f46230, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4373162384.51>
+                      Other, 0x109f46350, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4390220144.60>
+                  Other, 0x109f46470, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4390206592.44>
+                    Other, 0x109f46590, {{558.0, 254.0}, {450.0, 108.0}} <AX element pid: 41420, elementOrHash.elementID: 4390221536.52>

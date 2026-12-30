@@ -1,0 +1,21 @@
+2026-12-30 21:51:44.666327+0000 RerunUITests-Runner[25760:72053] [Common] Snapshot request 0x600000c4ae20 complete with error: <NSError: 0x600000c54420; domain: FBSSceneSnapshotErrorDomain; code: 4; "an unrelated condition or state was not satisfied"> {
+2026-12-30 21:51:45.033910+0000 RerunUITests-Runner[25760:72053] [Common] Snapshot request 0x600000c56040 complete with error: <NSError: 0x600000c43330; domain: BSActionErrorDomain; code: 6 ("anulled")>
+/Users/runner/work/Rerun/Rerun/RerunUITests/TourTests.swift:165: error: -[RerunUITests.TourTests testChannelPage] : Failed to synthesize event: Neither element nor any descendant has keyboard focus. Event dispatch snapshot: Application, pid: 26313, label: 'Rerun'
+Test Case '-[RerunUITests.TourTests testChannelPage]' failed (131.187 seconds).
+VIDEO down to the tabs: '12h 6m, Hollow Knight · 2 days ago, Hollow Knight 100% Completion RTA by @QuacksilverPlays - GDQ Hotfix Speedruns - !hotfix !schedule' x530 y554 w410
+VIDEO down to the tabs: '7h 28m, Lies of P · 6 days ago, Lies of P - Randomizer Race ft. @colonelfats69 @danejerus - Ninja-based speedruns on !hotfix - !schedule' x530 y553 w410
+VIDEO down to the tabs: '15h 48m, The Legend of Zelda: Twilight Princess · last week, The Legend of Zelda: Twilight Princess Any% by @TheGlubbers - Oops! All Zelda! Day 2 - !hotfix !schedule' x530 y554 w410
+VIDEO down to the tabs: '11h 58m, Galactic Glitch · December 15, Galactic Glitch - Behemoth Challenge Mode speedrun ft. @Jakuts - !schedule !hotfix' x530 y554 w410
+VIDEO right to chapters: '12h 46m, Pokémon Legends: Arceus · December 14, Pokemon Legends: Arceus Catch Spiritomb by @halqery - GDQ Hotfix Speedruns - !hotfix !schedule' x980 y554 w410
+VIDEO down into them: '12h 48m, ELDEN RING · December 8, Elden Ring - Randomizer speedrun ft. @danejerus - !hotfix !schedule' x980 y554 w410
+VIDEO right: '12h 29m, Well Dweller · December 7, Well Dwellers Any% by @SilentSR - GDQ Hotfix Speedruns - !hotfix !schedule' x1430 y554 w410
+VIDEO right again: '12h 29m, Well Dweller · December 7, Well Dwellers Any% by @SilentSR - GDQ Hotfix Speedruns - !hotfix !schedule' x1430 y554 w410
+VIDEO select: '' x0 y0 w1920
+Test Case '-[RerunUITests.TourTests testChapters]' passed (145.708 seconds).
+Test Case '-[RerunUITests.TourTests testHome]' passed (41.083 seconds).
+Test Case '-[RerunUITests.TourTests testMenu]' passed (52.036 seconds).
+Test Case '-[RerunUITests.TourTests testPlayer]' passed (100.206 seconds).
+Test Case '-[RerunUITests.TourTests testQuickSkipping]' passed (62.048 seconds).
+Test Case '-[RerunUITests.TourTests testSignInScreen]' passed (29.497 seconds).
+/Users/runner/work/Rerun/Rerun/RerunUITests/TourTests.swift:41: error: -[RerunUITests.TourTests testWatchLater] : Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type Button` -> `Elements matching predicate '"Add to Watch Later" IN identifiers'`, given input App element pid: 41420
+Test Case '-[RerunUITests.TourTests testWatchLater]' failed (42.182 seconds).
