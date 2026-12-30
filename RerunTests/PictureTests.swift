@@ -5,41 +5,65 @@ import XCTest
 /// Looks at the frames themselves, before anything draws them on screen.
 @MainActor
 final class PictureTests: XCTestCase {
-    func testProbeFrames() async throws {
+    func testProbeRenditions() async throws {
         let api = TwitchAPI(token: nil)
-        for login in ["gamesdonequick", "chess"] {
-            let page = try await api.videos(login: login, kinds: [.broadcast], sort: .newest, after: nil)
-            guard let video = page.videos.first(where: { !$0.isRecording && $0.length > 7200 }) else { continue }
-            let source = try await api.videoSource(id: video.id)
-            var choices: [(String, URL)] = [("auto", source.automatic)]
-            choices += source.qualities.filter { ["1080p60", "720p60", "480p"].contains($0.name) }.map { ($0.name, $0.url) }
-            for (name, url) in choices {
-                for start in name == "auto" ? [0.0, 30, 60, 90, 120, 3600] : [0.0, 120] {
-                    let item = AVPlayerItem(url: url)
-                    let output = AVPlayerItemVideoOutput(pixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
-                    item.add(output)
-                    let player = AVPlayer(playerItem: item)
-                    player.isMuted = true
-                    let began = Date.now
-                    while item.status == .unknown, began.timeIntervalSinceNow > -25 { try await Task.sleep(for: .milliseconds(100)) }
-                    if start > 0 { await player.seek(to: CMTime(seconds: start, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) }
-                    player.play()
-                    var frames = 0
-                    var bright: [Int] = []
-                    for _ in 0..<80 {
-                        try await Task.sleep(for: .milliseconds(100))
-                        let now = item.currentTime()
-                        if output.hasNewPixelBuffer(forItemTime: now), let buffer = output.copyPixelBuffer(forItemTime: now, itemTimeForDisplay: nil) {
-                            frames += 1
-                            if frames % 15 == 1 { bright.append(Self.brightness(buffer)) }
-                        }
-                    }
-                    let log = item.accessLog()?.events.last
-                    print("VIDEO frames \(login) \(name) from \(Int(start))s: now \(String(format: "%.1f", player.currentTime().seconds)), \(frames) frames, brightness \(bright), size \(item.presentationSize), bitrate \(Int(log?.indicatedBitrate ?? 0)), control \(player.timeControlStatus.rawValue), errors \(item.errorLog()?.events.map { "\($0.errorStatusCode)" } ?? [])")
-                    player.pause()
+        var candidates: [(String, PlaybackSource)] = []
+        for login in ["gamesdonequick", "criticalrole", "monstercat", "esl_dota2", "nasa", "rtainjapan"] {
+            guard let page = try? await api.videos(login: login, kinds: [.broadcast, .highlight], sort: .newest, after: nil),
+                  let video = page.videos.first(where: { !$0.isRecording && $0.length > 600 }),
+                  let source = try? await api.videoSource(id: video.id) else { continue }
+            candidates.append(("vod-\(login)", source))
+        }
+        for channel in try await api.popular().prefix(3) {
+            if let source = try? await api.liveSource(login: channel.login) { candidates.append(("live-\(channel.login)", source)) }
+        }
+        for (name, source) in candidates {
+            let (master, _) = try await URLSession.shared.data(from: source.automatic)
+            for line in String(decoding: master, as: UTF8.self).split(separator: "\n") where line.hasPrefix("#EXT-X-STREAM-INF") {
+                print("VIDEO master \(name): \(line.prefix(230))")
+            }
+            for quality in source.qualities where !quality.isAudioOnly {
+                try? await saveSegment(of: quality, as: "\(name)-\(quality.name)")
+                let item = AVPlayerItem(url: quality.url)
+                let output = AVPlayerItemVideoOutput(pixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+                item.add(output)
+                let player = AVPlayer(playerItem: item)
+                player.isMuted = true
+                player.play()
+                var frames = 0
+                for _ in 0..<70 {
+                    try await Task.sleep(for: .milliseconds(100))
+                    let now = item.currentTime()
+                    if output.hasNewPixelBuffer(forItemTime: now), output.copyPixelBuffer(forItemTime: now, itemTimeForDisplay: nil) != nil { frames += 1 }
                 }
+                var tracks: [String] = []
+                for track in item.tracks {
+                    guard let asset = track.assetTrack else { continue }
+                    let formats = (try? await asset.load(.formatDescriptions)) ?? []
+                    tracks.append("\(asset.mediaType.rawValue):\(formats.map { Self.code(CMFormatDescriptionGetMediaSubType($0)) }.joined(separator: "/")) \(track.currentVideoFrameRate)fps")
+                }
+                print("VIDEO rendition \(name) \(quality.name): \(frames) frames, status \(item.status.rawValue), at \(String(format: "%.1f", item.currentTime().seconds)), \(tracks)")
+                player.pause()
             }
         }
+    }
+
+    private static func code(_ value: FourCharCode) -> String {
+        String(bytes: [24, 16, 8, 0].map { UInt8((value >> $0) & 0xff) }, encoding: .ascii) ?? "?"
+    }
+
+    private func saveSegment(of quality: Quality, as name: String) async throws {
+        let (data, _) = try await URLSession.shared.data(from: quality.url)
+        let lines = String(decoding: data, as: UTF8.self).split(separator: "\n").map(String.init)
+        guard let first = lines.first(where: { !$0.hasPrefix("#") }), let url = URL(string: first, relativeTo: quality.url) else { return }
+        let map = lines.first { $0.hasPrefix("#EXT-X-MAP") } ?? "none"
+        var body = Data()
+        if let uri = map.split(separator: "\"").dropFirst().first, let mapURL = URL(string: String(uri), relativeTo: quality.url) {
+            body = try await URLSession.shared.data(from: mapURL).0
+        }
+        body += try await URLSession.shared.data(from: url).0
+        try body.write(to: URL(fileURLWithPath: "/tmp/rerun-seg-\(name).ts"))
+        print("VIDEO segment \(name): \(url.lastPathComponent.prefix(40)) \(body.count) bytes, map \(map.prefix(60))")
     }
 
     private static func brightness(_ buffer: CVPixelBuffer) -> Int {

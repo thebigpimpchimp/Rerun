@@ -7,7 +7,7 @@ import UIKit
 @MainActor
 enum SidebarArrow {
     /// The strip of screen left of the sidebar's label, where only the arrow is drawn.
-    private static let corner = CGRect(x: 0, y: 40, width: 58, height: 90)
+    private static let corner = CGRect(x: 20, y: 50, width: 30, height: 60)
 
     #if DEBUG
     /// Lists everything drawn near the corner.
@@ -37,17 +37,21 @@ enum SidebarArrow {
         #if DEBUG
         defer { dump() }
         #endif
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
         for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-            for window in scene.windows { hide(in: window, window: window) }
+            for window in scene.windows { hide(in: window.layer, window: window.layer) }
         }
+        CATransaction.commit()
     }
 
-    private static func hide(in view: UIView, window: UIWindow) {
-        if view is UIImageView {
-            let frame = view.convert(view.bounds, to: window)
-            if !frame.isEmpty, corner.contains(frame) { view.alpha = 0 }
+    private static func hide(in layer: CALayer, window: CALayer) {
+        // The arrow is a thin shape that belongs to no view, just left of the label.
+        if layer is CAShapeLayer, layer.delegate == nil {
+            let frame = layer.convert(layer.bounds, to: window)
+            if corner.contains(frame), frame.width < 20, frame.height > 15 { layer.opacity = 0 }
         }
-        for child in view.subviews { hide(in: child, window: window) }
+        for child in layer.sublayers ?? [] { hide(in: child, window: window) }
     }
 }
 

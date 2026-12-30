@@ -40,12 +40,25 @@ jobs:
             ${{ inputs.only && format('-only-testing:{0}', inputs.only) || '' }} \
             CODE_SIGNING_ALLOWED=NO | tee test.log
 
+      - name: Describe the saved segments
+        if: always()
+        run: |
+          ls /tmp/rerun-seg-*.ts 2>/dev/null || exit 0
+          brew install -q ffmpeg >/dev/null 2>&1 || true
+          for f in /tmp/rerun-seg-*.ts; do
+            echo "== $(basename "$f")"
+            ffprobe -v error -show_entries stream=index,codec_name,codec_tag_string,profile,level,width,height,pix_fmt,r_frame_rate,start_time,has_b_frames,field_order,color_range,color_space -of compact "$f" 2>&1 | head -8
+            ffprobe -v error -select_streams v -show_entries packet=pts_time,dts_time,flags -read_intervals "%+#4" -of csv=p=0 "$f" 2>&1 | head -5 | tr '\n' ' '; echo
+            ffmpeg -v error -i "$f" -map 0:v -c copy -bsf:v trace_headers -frames:v 1 -f null - 2>&1 | grep -E 'nal_unit_type|profile_idc|constraint_set|level_idc|pic_struct|max_num_reorder|max_dec_frame|num_ref_frames|frame_cropping|entropy' | sed 's/.*\] *//' | awk '{print $2"="$NF}' | sort | uniq -c | head -30 | tr '\n' ' '; echo
+          done > segments.txt 2>&1 || true
+
       - name: Save screenshots and a summary to the "checks" branch
         if: always()
         run: |
           mkdir -p out/shots
           grep -E 'error:|warning: .*Rerun/|^(QUERY|SIGN-IN|LIBRARY|VIDEO|LIVE|DUMP) |Test Case.*(passed|failed)|\*\* ' test.log > out/summary.txt || true
           tail -60 test.log > out/tail.txt || true
+          cp segments.txt out/ 2>/dev/null || true
           xcrun xcresulttool export attachments --path build/results.xcresult --output-path out/raw || true
           python3 - <<'PY'
           import json, os, re, shutil
