@@ -17,6 +17,8 @@ struct PlayerView: UIViewControllerRepresentable {
     #if DEBUG
     /// Test machines have no sound output, so the tests can ask for silence.
     @MainActor static var isMuted = ProcessInfo.processInfo.environment["RERUN_MUTED"] != nil
+    @MainActor static var probePlaysAtOnce = false
+    @MainActor static var probeWaitsToDecorate = false
     #endif
 
     func makeCoordinator() -> Coordinator { Coordinator(settings: self) }
@@ -127,6 +129,9 @@ struct PlayerView: UIViewControllerRepresentable {
                 .store(in: &subscriptions)
 
             player.replaceCurrentItem(with: item)
+            #if DEBUG
+            if PlayerView.probePlaysAtOnce, playing { player.play() }
+            #endif
         }
 
         private func seek(to position: Double) {
@@ -175,6 +180,14 @@ struct PlayerView: UIViewControllerRepresentable {
 
         /// Chapters and stills arrive after playback starts, so they never hold it up.
         private func addExtras() async {
+            #if DEBUG
+            if PlayerView.probeWaitsToDecorate {
+                while player.currentItem?.status != .readyToPlay {
+                    try? await Task.sleep(for: .milliseconds(200))
+                    if Task.isCancelled { return }
+                }
+            }
+            #endif
             await addArtwork()
             await addSwitch()
             guard let video, let extras = try? await settings.api.extras(videoID: video.id), !Task.isCancelled else { return }

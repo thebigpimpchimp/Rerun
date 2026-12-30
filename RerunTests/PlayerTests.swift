@@ -51,28 +51,24 @@ final class PlayerTests: XCTestCase {
         }
     }
 
-    func testProbeAppMuted() async throws {
+    func testProbeOrder() async throws {
         PlayerView.isMuted = true
-        let player = try await appPlayer(finishedVideo(), startAt: nil)
-        try await watch("app muted", player)
-    }
-
-    func testProbeAppWithSound() async throws {
-        let player = try await appPlayer(finishedVideo(), startAt: nil)
-        try await watch("app sound", player)
-    }
-
-    func testProbePlain() async throws {
-        let source = try await api.videoSource(id: finishedVideo().id)
-        for muted in [true, false] {
-            let player = AVPlayer(url: source.automatic)
-            player.isMuted = muted
-            let controller = AVPlayerViewController()
-            controller.player = player
-            try show(controller)
-            player.play()
-            try await watch("plain Apple player, \(muted ? "muted" : "sound")", player)
-            player.pause()
+        let page = try await api.videos(login: "gamesdonequick", kinds: [.broadcast, .highlight], sort: .newest, after: nil)
+        let videos = page.videos.filter { $0.length > 3600 && !$0.isRecording }
+        for round in 0..<5 {
+            for (playsAtOnce, waits) in [(false, false), (true, false), (false, true), (true, true)] {
+                PlayerView.probePlaysAtOnce = playsAtOnce
+                PlayerView.probeWaitsToDecorate = waits
+                ImageStore.forgetAll()
+                let player = try await appPlayer(videos[round % videos.count], startAt: nil)
+                try await Task.sleep(for: .seconds(9))
+                let item = player.currentItem
+                print("VIDEO round \(round) \(playsAtOnce ? "play at once" : "play when ready"), \(waits ? "decorate when ready" : "decorate at once"): \(player.currentTime().seconds > 3 ? "OK" : "STUCK") at \(player.currentTime().seconds) status \(item?.status.rawValue ?? -1) control \(player.timeControlStatus.rawValue)")
+                window?.isHidden = true
+                window?.rootViewController = nil
+                window = nil
+                try await Task.sleep(for: .seconds(1))
+            }
         }
     }
 }
