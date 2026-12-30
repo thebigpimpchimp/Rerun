@@ -31,7 +31,7 @@ struct PlayerView: UIViewControllerRepresentable {
     @MainActor
     final class Coordinator {
         private let settings: PlayerView
-        private let player = AVPlayer()
+        private let player = ExactPlayer()
         private weak var controller: AVPlayerViewController?
 
         private var details: [AVMetadataItem] = []
@@ -64,7 +64,24 @@ struct PlayerView: UIViewControllerRepresentable {
                 MainActor.assumeIsolated { self?.reportProgress() }
             }
             extrasTask = Task { [weak self] in await self?.addExtras() }
+            #if DEBUG
+            shareState()
+            #endif
         }
+
+        #if DEBUG
+        /// Lets the walkthrough check that the video is really moving.
+        private func shareState() {
+            guard let path = ProcessInfo.processInfo.environment["RERUN_STATE_FILE"] else { return }
+            Task { [weak player] in
+                while let player {
+                    let seeks = SeekLog.lines.joined()
+                    try? "\(player.currentTime().seconds) \(player.rate) \(seeks)".write(toFile: path, atomically: true, encoding: .utf8)
+                    try? await Task.sleep(for: .milliseconds(200))
+                }
+            }
+        }
+        #endif
 
         func stop() {
             extrasTask?.cancel()
@@ -85,7 +102,7 @@ struct PlayerView: UIViewControllerRepresentable {
         private func open(_ url: URL, at position: Double?, playing: Bool) {
             subscriptions.removeAll()
 
-            let item = AVPlayerItem(url: url)
+            let item = ExactPlayerItem(url: url)
             item.externalMetadata = details
             item.navigationMarkerGroups = chapterMarkers
 

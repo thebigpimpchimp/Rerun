@@ -33,9 +33,8 @@ struct RootView: View {
                 ChannelNavigation { ChannelsView() }
             }
             Tab("Search", systemImage: "magnifyingglass", value: Place.search, role: .search) {
-                ChannelNavigation { SearchView() }
-                    // Moves the search field out from under the sidebar's label in the corner.
-                    .safeAreaInset(edge: .top) { Color.clear.frame(height: 50) }
+                // Moves the search field out from under the sidebar's label in the corner.
+                ChannelNavigation(topInset: 70) { SearchView() }
             }
             Tab("Account", systemImage: "person.crop.circle", value: Place.account) {
                 AccountView()
@@ -84,6 +83,8 @@ extension EnvironmentValues {
 
 /// A navigation stack whose pages are channels.
 struct ChannelNavigation<Root: View>: View {
+    /// Space above the first page only.
+    var topInset: CGFloat = 0
     @ViewBuilder let root: Root
     @State private var path: [Channel] = []
 
@@ -91,6 +92,7 @@ struct ChannelNavigation<Root: View>: View {
         NavigationStack(path: $path) {
             root.navigationDestination(for: Channel.self) { ChannelView(channel: $0) }
         }
+        .padding(.top, path.isEmpty ? topInset : 0)
         .environment(\.openChannel) { path.append($0) }
     }
 }

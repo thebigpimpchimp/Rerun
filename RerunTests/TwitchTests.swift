@@ -106,7 +106,9 @@ final class TwitchTests: XCTestCase {
         for channel in try await api.popular() {
             let page = try await api.videos(login: channel.login, kinds: [.broadcast], sort: .newest, after: nil)
             guard let video = page.videos.first(where: \.isRecording), video.length > 1200 else { continue }
-            let player = AVPlayer(url: try await api.videoSource(id: video.id).automatic)
+            // Some channels keep their recordings for subscribers.
+            guard let source = try? await api.videoSource(id: video.id) else { continue }
+            let player = AVPlayer(url: source.automatic)
             player.isMuted = true
             try await waitUntil("the recording is ready") { player.currentItem?.status == .readyToPlay }
             // Zero would jump to live, which is why the player asks for one second in.
