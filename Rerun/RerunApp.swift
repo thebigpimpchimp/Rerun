@@ -39,6 +39,7 @@ struct RootView: View {
             }
         }
         .tabViewStyle(.tabBarOnly)
+        .raisesMenu()
         .fullScreenCover(item: $model.nowPlaying) { item in
             PlayerScreen(opening: item)
         }
