@@ -22,8 +22,8 @@ final class TwitchTests: XCTestCase {
             ("search", Queries.search, ["text": "games"]),
             ("popular", Queries.popular, [:]),
             ("channelsByLogin", Queries.channelsByLogin, ["logins": ["gamesdonequick"]]),
-            ("liveToken", Queries.liveToken, ["login": "gamesdonequick"]),
-            ("videoToken", Queries.videoToken, ["id": "1"]),
+            ("liveToken", Queries.liveToken, ["login": "gamesdonequick", "platform": "ios", "player": "site"]),
+            ("videoToken", Queries.videoToken, ["id": "1", "platform": "ios", "player": "site"]),
         ]
         for (name, query, variables) in queries {
             var request = URLRequest(url: URL(string: "https://gql.twitch.tv/gql")!)
@@ -120,6 +120,15 @@ final class TwitchTests: XCTestCase {
             return
         }
         throw XCTSkip("Nobody popular is recording right now")
+    }
+
+    func testStreamsStartWithoutAds() async throws {
+        for channel in try await api.popular().prefix(8) {
+            guard let source = try? await api.liveSource(login: channel.login) else { continue }
+            let hasAds = try await AdBlocker.hasAds(at: source.best)
+            print("LIVE \(channel.login): \(hasAds ? "ads" : "no ads") at \(source.qualities.first?.name ?? "?")")
+            XCTAssertFalse(hasAds, channel.login)
+        }
     }
 
     @MainActor

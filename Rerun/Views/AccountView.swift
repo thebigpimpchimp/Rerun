@@ -4,6 +4,7 @@ struct AccountView: View {
     @Environment(AppModel.self) private var model
     @State private var isConfirmingSignOut = false
     @State private var isConfirmingForget = false
+    @AppStorage(AdBlocker.settingKey) private var blocksAds = true
 
     var body: some View {
         VStack(spacing: 28) {
@@ -30,6 +31,7 @@ struct AccountView: View {
                 } else {
                     Button("Sign In") { model.isSigningIn = true }
                 }
+                Button("Block Ads: \(blocksAds ? "On" : "Off")") { blocksAds.toggle() }
                 Button("Clear Watch History") { isConfirmingForget = true }
             }
             .padding(.top, 28)

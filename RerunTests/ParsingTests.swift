@@ -51,6 +51,13 @@ final class ParsingTests: XCTestCase {
         XCTAssertEqual(refusal("something_new", status: 404), .notAvailable)
     }
 
+    func testAdsAreSpottedOnlyWhileTheyAreThere() {
+        let marker = "#EXT-X-DATERANGE:ID=\"stitched-ad-1\",CLASS=\"twitch-stitched-ad\"\n"
+        XCTAssertTrue(AdBlocker.hasAds(in: marker + "#EXTINF:2.000,live\na.ts\n#EXTINF:2.000,Amazon|123\nb.ts"))
+        XCTAssertFalse(AdBlocker.hasAds(in: marker + "#EXTINF:2.000,live\na.ts"), "The break is over")
+        XCTAssertFalse(AdBlocker.hasAds(in: "#EXTINF:10.000,\n0.ts"), "An ordinary VOD")
+    }
+
     func testLengthsAndClocks() {
         XCTAssertEqual((13_327.0).asLength, "3h 42m")
         XCTAssertEqual((13_327.0).asClock, "3:42:07")

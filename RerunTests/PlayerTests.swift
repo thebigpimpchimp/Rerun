@@ -59,6 +59,34 @@ final class PlayerTests: XCTestCase {
         XCTAssertEqual(frames, 50, "Playing at \(player.currentTime().seconds.asClock) without a picture")
     }
 
+    /// Starts the app's player on a copy with a real ad break in it.
+    func testTheAppsPlayerLeavesAnAdBreak() async throws {
+        for channel in try await api.popular() {
+            guard let source = try? await api.liveSource(login: channel.login, copy: .website),
+                  try await AdBlocker.hasAds(at: source.best) else { continue }
+            let host = UIHostingController(rootView: PlayerView(
+                item: .live(channel), source: source, startAt: nil, api: api,
+                onProgress: { _, _ in }, onFinish: {}, onFailure: { print("VIDEO failure: \($0)") }, onSwitch: { _ in }
+            ).ignoresSafeArea())
+            try show(host)
+            let start = Date.now
+            var url = source.best
+            while url == source.best, start.timeIntervalSinceNow > -25 {
+                try await Task.sleep(for: .milliseconds(250))
+                func find(_ controller: UIViewController) -> AVPlayerViewController? {
+                    (controller as? AVPlayerViewController) ?? controller.children.lazy.compactMap(find).first
+                }
+                url = (find(host)?.player?.currentItem?.asset as? AVURLAsset)?.url ?? url
+            }
+            print("VIDEO left an ad break on \(channel.login) after \(-start.timeIntervalSinceNow)s")
+            XCTAssertNotEqual(url, source.best, "Still on the copy with ads")
+            let stillHasAds = try await AdBlocker.hasAds(at: url)
+            XCTAssertFalse(stillHasAds)
+            return
+        }
+        throw XCTSkip("No ads to dodge right now")
+    }
+
     func testTheAppsPlayerResumesAndKeepsPlaying() async throws {
         let player = try await appPlayer(finishedVideo(), startAt: 3600)
         let start = Date.now
