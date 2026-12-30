@@ -54,12 +54,8 @@ struct PlayerView: UIViewControllerRepresentable {
 
             details = Self.details(of: settings.item)
             controller.player = player
-            #if DEBUG
-            player.isMuted = ProcessInfo.processInfo.environment["RERUN_MUTED"] != nil
-            StateLog.follow(player)
-            #endif
             controller.transportBarCustomMenuItems = [qualityMenu]
-            open(settings.source.automatic, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
+            open(settings.source.best, at: video == nil ? nil : settings.startAt ?? 0, playing: true)
 
             timeObserver = player.addPeriodicTimeObserver(
                 forInterval: CMTime(seconds: 10, preferredTimescale: 1),
@@ -150,15 +146,18 @@ struct PlayerView: UIViewControllerRepresentable {
         // MARK: Quality
 
         private var qualityMenu: UIMenu {
-            let automatic = UIAction(title: "Automatic", state: .on) { [weak self] _ in self?.choose(nil) }
+            let best = settings.source.best
             let choices = settings.source.qualities.map { quality in
-                UIAction(title: quality.name) { [weak self] _ in self?.choose(quality) }
+                UIAction(title: quality.name, state: quality.url == best ? .on : .off) { [weak self] _ in self?.choose(quality) }
+            }
+            let automatic = UIAction(title: "Automatic", state: best == settings.source.automatic ? .on : .off) { [weak self] _ in
+                self?.choose(nil)
             }
             return UIMenu(
                 title: "Quality",
                 image: UIImage(systemName: "slider.horizontal.3"),
                 options: .singleSelection,
-                children: [automatic] + choices
+                children: choices + [automatic]
             )
         }
 

@@ -16,6 +16,10 @@ struct PlaybackSource {
     let automatic: URL
     /// Best first, for picking one by hand.
     let qualities: [Quality]
+
+    /// The streamer's original picture. Playback starts here rather than on automatic, which
+    /// begins with one of Twitch's converted copies. Those can come out black.
+    var best: URL { qualities.first { !$0.isAudioOnly }?.url ?? automatic }
 }
 
 struct VideoExtras {

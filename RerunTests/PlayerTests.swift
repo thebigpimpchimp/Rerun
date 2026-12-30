@@ -42,6 +42,23 @@ final class PlayerTests: XCTestCase {
         return try XCTUnwrap(find(host)?.player)
     }
 
+    /// Sound over a black screen looks like playing to every other test, so count the frames.
+    func testTheAppsPlayerShowsAPicture() async throws {
+        let player = try await appPlayer(finishedVideo(), startAt: nil)
+        let item = try XCTUnwrap(player.currentItem)
+        let output = AVPlayerItemVideoOutput(pixelBufferAttributes: nil)
+        item.add(output)
+        var frames = 0
+        let start = Date.now
+        while frames < 50, start.timeIntervalSinceNow > -60 {
+            try await Task.sleep(for: .milliseconds(100))
+            let now = item.currentTime()
+            if output.hasNewPixelBuffer(forItemTime: now), output.copyPixelBuffer(forItemTime: now, itemTimeForDisplay: nil) != nil { frames += 1 }
+        }
+        print("VIDEO the app's player showed \(frames) new frames by \(player.currentTime().seconds.asClock)")
+        XCTAssertEqual(frames, 50, "Playing at \(player.currentTime().seconds.asClock) without a picture")
+    }
+
     func testTheAppsPlayerResumesAndKeepsPlaying() async throws {
         let player = try await appPlayer(finishedVideo(), startAt: 3600)
         let start = Date.now

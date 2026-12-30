@@ -19,70 +19,21 @@ final class TourTests: XCTestCase {
         photograph("02 signed out home")
     }
 
-    func testProbeArrow() {
-        let file = "/tmp/rerun-dump"
-        try? FileManager.default.removeItem(atPath: file)
-        let app = XCUIApplication()
-        app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole", "RERUN_DUMP": file]
-        app.launch()
-        sleep(12)
-        photograph("arrow 1 home")
-        press(.right)
-        sleep(2)
-        photograph("arrow 2 focus moved")
-        print((try? String(contentsOfFile: file, encoding: .utf8)) ?? "DUMP nothing")
+    func testSidebarHasNoArrow() {
+        let app = launchDemo("gamesdonequick,chess,esl_dota2,monstercat,bobross,criticalrole")
+        photograph("40 sidebar at launch")
         press(.menu)
-        sleep(2)
-        photograph("arrow 3 sidebar open")
+        sleep(1)
+        photograph("41 sidebar open")
         press(.right)
-        sleep(2)
-        photograph("arrow 4 sidebar closed again")
+        sleep(1)
+        photograph("42 sidebar closed")
         press(.menu)
         press(.down)
         press(.select)
-        sleep(3)
-        photograph("arrow 5 channels")
+        sleep(2)
+        photograph("43 another page")
         app.terminate()
-    }
-
-    func testProbePicture() {
-        let file = "/tmp/rerun-state"
-        for round in 1...2 {
-            for kind in ["app sound", "twitch sound", "app muted", "twitch muted", "apple sound"] {
-                try? FileManager.default.removeItem(atPath: file)
-                let app = XCUIApplication()
-                app.launchEnvironment = ["RERUN_DEMO": "gamesdonequick", "RERUN_STATE_FILE": file]
-                if kind == "app muted" { app.launchEnvironment["RERUN_MUTED"] = "1" }
-                if !kind.hasPrefix("app ") { app.launchEnvironment["RERUN_BARE"] = kind }
-                app.launch()
-                if kind.hasPrefix("app ") {
-                    sleep(12)
-                    press(.select)
-                }
-                for wait in [20, 20, 30] {
-                    sleep(UInt32(wait))
-                    let last = (try? String(contentsOfFile: file, encoding: .utf8))?.split(separator: "|").dropLast().last.map(String.init) ?? "no state"
-                    let shot = XCUIScreen.main.screenshot()
-                    print("VIDEO picture, round \(round), \(kind): brightness \(brightness(shot.image)), \(last)")
-                    let attachment = XCTAttachment(screenshot: shot)
-                    attachment.name = "picture \(round) \(kind) \(wait)"
-                    attachment.lifetime = .keepAlways
-                    add(attachment)
-                }
-                app.terminate()
-            }
-        }
-    }
-
-    /// Average brightness of the middle of the screen, from 0 (black) to 255.
-    private func brightness(_ image: UIImage) -> Int {
-        guard let whole = image.cgImage else { return -1 }
-        let area = CGRect(x: whole.width / 10, y: whole.height / 10, width: whole.width * 8 / 10, height: whole.height * 4 / 10)
-        guard let middle = whole.cropping(to: area) else { return -1 }
-        var pixel = [UInt8](repeating: 0, count: 64 * 64)
-        guard let context = CGContext(data: &pixel, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 64, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return -1 }
-        context.draw(middle, in: CGRect(x: 0, y: 0, width: 64, height: 64))
-        return pixel.reduce(0) { $0 + Int($1) } / pixel.count
     }
 
     func testHome() {

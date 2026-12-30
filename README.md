@@ -40,6 +40,6 @@ Hold the centre button on any video for Play From the Beginning, Mark as Watched
 
 ## If something breaks
 
-Run the "Check against Twitch" workflow from the Actions tab. It runs the app in a simulator, tries every query, plays a video and a live stream, and saves the results with screenshots to the `checks` branch. Every query is in `Rerun/Twitch/Queries.swift`.
+Run the "Check against Twitch" workflow from the Actions tab. It runs the app in a simulator, tries every query, plays a video and a live stream, and saves the results with screenshots to a `checks` branch. Every query is in `Rerun/Twitch/Queries.swift`.
 
 GitHub runs this for free while the repository is public. In a private one, macOS minutes count ten times over against the monthly allowance.

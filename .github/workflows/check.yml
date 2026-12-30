@@ -8,11 +8,8 @@ on:
       only:
         description: Test to run, such as RerunTests or RerunUITests/TourTests
         default: ""
-      results:
-        description: Branch to save the results to
-        default: checks
       runner:
-        description: Machine to run it on
+        description: Machine to run it on. Apple silicon ones are sometimes all taken, macos-26-intel rarely is
         default: macos-26
 
 permissions:
@@ -20,7 +17,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ${{ inputs.runner }}  # Apple silicon by default. The simulator on Intel machines can't start Twitch video.
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -43,58 +40,12 @@ jobs:
             ${{ inputs.only && format('-only-testing:{0}', inputs.only) || '' }} \
             CODE_SIGNING_ALLOWED=NO | tee test.log
 
-      - name: Describe the saved segments
-        if: always()
-        run: |
-          ls /tmp/rerun-seg-*.ts 2>/dev/null || exit 0
-          brew install -q ffmpeg >/dev/null 2>&1 || true
-          cat > /tmp/decode.swift <<'SWIFT'
-          import AVFoundation
-          import VideoToolbox
-          let path = CommandLine.arguments[1]
-          let asset = AVURLAsset(url: URL(fileURLWithPath: path))
-          let track = try await asset.loadTracks(withMediaType: .video)[0]
-          let format = try await track.load(.formatDescriptions)[0]
-          let reader = try AVAssetReader(asset: asset)
-          let raw = AVAssetReaderTrackOutput(track: track, outputSettings: nil)
-          reader.add(raw); reader.startReading()
-          var session: VTDecompressionSession?
-          let made = VTDecompressionSessionCreate(allocator: nil, formatDescription: format, decoderSpecification: nil, imageBufferAttributes: nil, outputCallback: nil, decompressionSessionOut: &session)
-          var results: [OSStatus: Int] = [:], frames = 0, samples = 0
-          if let session {
-              var hw: CFTypeRef?
-              VTSessionCopyProperty(session, key: kVTDecompressionPropertyKey_UsingHardwareAcceleratedVideoDecoder, allocator: nil, valueOut: &hw)
-              print("session \(made) hardware \(hw.map { "\($0)" } ?? "?")", terminator: " ")
-              while let sample = raw.copyNextSampleBuffer() {
-                  guard CMSampleBufferGetNumSamples(sample) > 0 else { continue }
-                  samples += 1
-                  let sent = VTDecompressionSessionDecodeFrame(session, sampleBuffer: sample, flags: [], infoFlagsOut: nil) { status, _, image, _, _ in
-                      results[status, default: 0] += 1
-                      if image != nil { frames += 1 }
-                  }
-                  if sent != noErr { results[sent, default: 0] += 1 }
-              }
-              VTDecompressionSessionWaitForAsynchronousFrames(session)
-          } else { print("no session, \(made)", terminator: " ") }
-          print("samples \(samples) frames \(frames) statuses \(results)")
-          SWIFT
-          swiftc -O /tmp/decode.swift -o /tmp/decode 2>&1 | grep error: || true; sysctl -n machdep.cpu.brand_string kern.hv_vmm_present
-          for f in /tmp/rerun-seg-*.ts; do
-            echo "== $(basename "$f")"
-            ffmpeg -v error -y -i "$f" -map 0:v -c copy /tmp/one.mp4 2>&1 | head -3
-            echo "apple decoder: $(/tmp/decode /tmp/one.mp4 2>&1 | tail -1)"
-            echo "ffmpeg decoder: $(ffmpeg -v error -stats -i /tmp/one.mp4 -f null - 2>&1 | tr '\r' '\n' | grep -v '^$' | tail -3 | tr '\n' ' ')"
-            ffmpeg -v info -i "$f" -map 0:v -c copy -bsf:v trace_headers -frames:v 3 -f null - 2>&1 | grep -E 'nal_unit_type|profile_idc|constraint_set|level_idc|max_num_reorder|max_dec_frame|max_num_ref|frame_cropping_flag|entropy|vui_param|nal_hrd|vcl_hrd|bitstream_restriction|frame_mbs_only|slice_type|first_mb|idr_pic_id|payload_type|pic_width|pic_height|fixed_frame|num_units|time_scale|log2_max|weighted|transform_8x8|deblocking|redundant|num_slice_groups|chroma_format|gaps_in' | sed 's/.*\] *[0-9]* *//' | awk '{print $1"="$NF}' | tr '\n' ' ' | cut -c1-2600; echo
-          done > segments.txt 2>&1 || true
-          cat segments.txt | head -20
-
-      - name: Save screenshots and a summary to the "checks" branch
+      - name: Save screenshots and a summary to a "checks" branch
         if: always()
         run: |
           mkdir -p out/shots
-          grep -E 'error:|warning: .*Rerun/|^(QUERY|SIGN-IN|LIBRARY|VIDEO|LIVE|DUMP) |Test Case.*(passed|failed)|\*\* ' test.log > out/summary.txt || true
+          grep -E 'error:|warning: .*Rerun/|^(QUERY|SIGN-IN|LIBRARY|VIDEO|LIVE) |Test Case.*(passed|failed)|\*\* ' test.log > out/summary.txt || true
           tail -60 test.log > out/tail.txt || true
-          cp segments.txt out/ 2>/dev/null || true
           xcrun xcresulttool export attachments --path build/results.xcresult --output-path out/raw || true
           python3 - <<'PY'
           import json, os, re, shutil
@@ -108,7 +59,7 @@ jobs:
           rm -rf out/raw
           for shot in out/shots/*.png; do [ -f "$shot" ] && sips -s format jpeg -Z 1920 "$shot" --out "${shot%.png}.jpg" >/dev/null && rm "$shot"; done
           cd out
-          git init -q -b "${{ inputs.results }}"
+          git init -q -b "checks-${{ inputs.runner }}"
           git add -A
           git -c user.name=checks -c user.email=checks@users.noreply.github.com commit -qm "Results for $GITHUB_SHA"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "${{ inputs.results }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "checks-${{ inputs.runner }}"
