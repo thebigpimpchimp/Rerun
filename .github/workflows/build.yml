@@ -1,0 +1,59 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    paths: ["Rerun/**", "Rerun.xcodeproj/**", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26-intel  # Apple silicon runners are often queued until the job is dropped
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build for Apple TV
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build \
+            -project Rerun.xcodeproj \
+            -target Rerun \
+            -configuration Release \
+            -sdk appletvos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO | tee build.log
+
+      - name: List what went wrong
+        if: failure()
+        run: |
+          grep -E 'error:' build.log | sort -u | head -40 \
+            | sed -E "s#^$PWD/([^:]+):([0-9]+):[0-9]+: error: (.*)#::error file=\1,line=\2::\3#; t; s#^#::error::#"
+
+      - name: Package the IPA
+        run: |
+          app=build/Release-appletvos/Rerun.app
+          plutil -p "$app/Info.plist"
+          xcrun vtool -show-build "$app/Rerun"
+          mkdir Payload
+          cp -R "$app" Payload/
+          zip -qry Rerun-unsigned.ipa Payload
+
+      - name: Publish the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0 Rerun-unsigned.ipa \
+            --target "$GITHUB_SHA" \
+            --title "Rerun 1.0" \
+            --notes "Unsigned tvOS build. Sign it with your own certificate before installing." \
+            || gh release upload v1.0 Rerun-unsigned.ipa --clobber
+          gh release view v1.0

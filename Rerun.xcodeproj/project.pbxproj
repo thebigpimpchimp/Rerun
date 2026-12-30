@@ -1,0 +1,442 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		8B1000000000000000000061 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8B10000000000000000000E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8B1000000000000000000001;
+			remoteInfo = Rerun;
+		};
+		8B1000000000000000000062 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8B10000000000000000000E0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8B1000000000000000000001;
+			remoteInfo = Rerun;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		8B1000000000000000000011 /* Rerun.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rerun.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B1000000000000000000021 /* RerunTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RerunTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B1000000000000000000031 /* RerunUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RerunUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8B1000000000000000000012 /* Rerun */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Rerun;
+			sourceTree = "<group>";
+		};
+		8B1000000000000000000022 /* RerunTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RerunTests;
+			sourceTree = "<group>";
+		};
+		8B1000000000000000000032 /* RerunUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RerunUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8B1000000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000024 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000034 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8B10000000000000000000D1 = {
+			isa = PBXGroup;
+			children = (
+				8B1000000000000000000012 /* Rerun */,
+				8B1000000000000000000022 /* RerunTests */,
+				8B1000000000000000000032 /* RerunUITests */,
+				8B10000000000000000000D2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8B10000000000000000000D2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8B1000000000000000000011 /* Rerun.app */,
+				8B1000000000000000000021 /* RerunTests.xctest */,
+				8B1000000000000000000031 /* RerunUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8B1000000000000000000001 /* Rerun */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B10000000000000000000F2 /* Build configuration list for PBXNativeTarget "Rerun" */;
+			buildPhases = (
+				8B1000000000000000000013 /* Sources */,
+				8B1000000000000000000014 /* Frameworks */,
+				8B1000000000000000000015 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8B1000000000000000000012 /* Rerun */,
+			);
+			name = Rerun;
+			packageProductDependencies = (
+			);
+			productName = Rerun;
+			productReference = 8B1000000000000000000011 /* Rerun.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8B1000000000000000000002 /* RerunTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B10000000000000000000F3 /* Build configuration list for PBXNativeTarget "RerunTests" */;
+			buildPhases = (
+				8B1000000000000000000023 /* Sources */,
+				8B1000000000000000000024 /* Frameworks */,
+				8B1000000000000000000025 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8B1000000000000000000051 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8B1000000000000000000022 /* RerunTests */,
+			);
+			name = RerunTests;
+			packageProductDependencies = (
+			);
+			productName = RerunTests;
+			productReference = 8B1000000000000000000021 /* RerunTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8B1000000000000000000003 /* RerunUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8B10000000000000000000F4 /* Build configuration list for PBXNativeTarget "RerunUITests" */;
+			buildPhases = (
+				8B1000000000000000000033 /* Sources */,
+				8B1000000000000000000034 /* Frameworks */,
+				8B1000000000000000000035 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8B1000000000000000000052 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8B1000000000000000000032 /* RerunUITests */,
+			);
+			name = RerunUITests;
+			packageProductDependencies = (
+			);
+			productName = RerunUITests;
+			productReference = 8B1000000000000000000031 /* RerunUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8B10000000000000000000E0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					8B1000000000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					8B1000000000000000000002 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 8B1000000000000000000001;
+					};
+					8B1000000000000000000003 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 8B1000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 8B10000000000000000000F1 /* Build configuration list for PBXProject "Rerun" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8B10000000000000000000D1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8B10000000000000000000D2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8B1000000000000000000001 /* Rerun */,
+				8B1000000000000000000002 /* RerunTests */,
+				8B1000000000000000000003 /* RerunUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8B1000000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000035 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8B1000000000000000000013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B1000000000000000000033 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8B1000000000000000000051 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8B1000000000000000000001 /* Rerun */;
+			targetProxy = 8B1000000000000000000061 /* PBXContainerItemProxy */;
+		};
+		8B1000000000000000000052 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8B1000000000000000000001 /* Rerun */;
+			targetProxy = 8B1000000000000000000062 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8B1000000000000000000100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MARKETING_VERSION = 1.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+			};
+			name = Debug;
+		};
+		8B1000000000000000000101 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MARKETING_VERSION = 1.0;
+				SDKROOT = appletvos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 18.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8B1000000000000000000110 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Rerun;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Rerun;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		8B1000000000000000000111 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Rerun;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.Rerun;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		8B1000000000000000000120 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RerunTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rerun.app/Rerun";
+			};
+			name = Debug;
+		};
+		8B1000000000000000000121 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RerunTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rerun.app/Rerun";
+			};
+			name = Release;
+		};
+		8B1000000000000000000130 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RerunUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Rerun;
+			};
+			name = Debug;
+		};
+		8B1000000000000000000131 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.RerunUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Rerun;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8B10000000000000000000F1 /* Build configuration list for PBXProject "Rerun" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B1000000000000000000100 /* Debug */,
+				8B1000000000000000000101 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B10000000000000000000F2 /* Build configuration list for PBXNativeTarget "Rerun" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B1000000000000000000110 /* Debug */,
+				8B1000000000000000000111 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B10000000000000000000F3 /* Build configuration list for PBXNativeTarget "RerunTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B1000000000000000000120 /* Debug */,
+				8B1000000000000000000121 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8B10000000000000000000F4 /* Build configuration list for PBXNativeTarget "RerunUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B1000000000000000000130 /* Debug */,
+				8B1000000000000000000131 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8B10000000000000000000E0 /* Project object */;
+}
