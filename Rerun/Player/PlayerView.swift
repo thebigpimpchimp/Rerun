@@ -14,6 +14,11 @@ struct PlayerView: UIViewControllerRepresentable {
     let onFailure: (String) -> Void
     let onSwitch: (Playable) -> Void
 
+    #if DEBUG
+    /// Test machines have no sound output, so the tests can ask for silence.
+    @MainActor static var isMuted = ProcessInfo.processInfo.environment["RERUN_MUTED"] != nil
+    #endif
+
     func makeCoordinator() -> Coordinator { Coordinator(settings: self) }
 
     func makeUIViewController(context: Context) -> AVPlayerViewController {
@@ -53,6 +58,9 @@ struct PlayerView: UIViewControllerRepresentable {
             try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
 
             details = Self.details(of: settings.item)
+            #if DEBUG
+            player.isMuted = PlayerView.isMuted
+            #endif
             controller.player = player
             controller.transportBarCustomMenuItems = [qualityMenu]
             open(settings.source.automatic, at: video == nil ? nil : settings.startAt ?? 0, playing: true)

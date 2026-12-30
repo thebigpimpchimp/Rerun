@@ -34,6 +34,8 @@ struct RootView: View {
             }
             Tab("Search", systemImage: "magnifyingglass", value: Place.search, role: .search) {
                 ChannelNavigation { SearchView() }
+                    // Moves the search field out from under the sidebar's label in the corner.
+                    .safeAreaInset(edge: .top) { Color.clear.frame(height: 50) }
             }
             Tab("Account", systemImage: "person.crop.circle", value: Place.account) {
                 AccountView()

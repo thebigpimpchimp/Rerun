@@ -91,7 +91,11 @@ extension TwitchAPI {
         }
         struct Payload: Decodable { let video: Node? }
 
-        let payload: Payload = try await fetch(Queries.videoExtras, ["id": videoID])
+        var payload: Payload = try await fetch(Queries.videoExtras, ["id": videoID])
+        if payload.video?.moments == nil {
+            // Twitch now and then leaves the chapters out. Asking again usually brings them.
+            payload = try await fetch(Queries.videoExtras, ["id": videoID])
+        }
         guard let node = payload.video else { return VideoExtras() }
 
         var extras = VideoExtras()
