@@ -85,26 +85,28 @@ final class TourTests: XCTestCase {
         press(.select) // Play
         sleep(35)      // Long enough for the stills to arrive
         press(.select)
-        sleep(3)
-        // The first press may only wake the controls. "Info" is the first tab, and 117 points wide.
-        for _ in 0..<4 where Int(focused(in: app)?.frame.width ?? 0) != 117 {
-            press(.down)
+        sleep(4)
+        func step(_ button: XCUIRemote.Button, _ name: String) {
+            remote.press(button)
             sleep(2)
+            let element = focused(in: app)
+            print("VIDEO \(name): '\(element?.label ?? "nothing")' x\(Int(element?.frame.minX ?? -1)) y\(Int(element?.frame.minY ?? -1)) w\(Int(element?.frame.width ?? -1))")
         }
-        press(.right)
-        sleep(3)
+        // The first press may only wake the controls. "Info" is the first tab, and 117 points wide.
+        for _ in 0..<4 where Int(focused(in: app)?.frame.width ?? 0) != 117 { step(.down, "down to the tabs") }
+        step(.right, "right to chapters")
         photograph("50 chapters")
-        press(.down)
-        press(.right, times: 3)
-        sleep(1)
-        photograph("51 on a chapter")
-        print("VIDEO chapter highlight is on: \(focused(in: app)?.label ?? "nothing") \(focused(in: app)?.frame ?? .zero)")
-        press(.select)
-        sleep(8)
-        photograph("52 jumped")
-        press(.select)
+        step(.down, "down into them")
+        photograph("51 went down")
+        step(.right, "right")
+        step(.right, "right again")
+        photograph("52 on a chapter")
+        step(.select, "select")
+        sleep(6)
+        photograph("53 jumped")
+        remote.press(.select)
         sleep(2)
-        photograph("53 where it landed")
+        photograph("54 where it landed")
         app.terminate()
     }
 
